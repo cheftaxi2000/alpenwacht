@@ -131,7 +131,7 @@ body.show-notes .notes-panel { display: block; }
 .ticks text { fill: var(--ink-3); font-size: 17px; }
 .ticks .t-strong { fill: var(--ink); font-weight: 700; }
 .cliff { fill: var(--red); opacity: 0; transition: opacity .8s; }
-.s-clock.past18 .cliff { opacity: .07; }
+.s-clock.past18 .cliff { opacity: .045; }
 .latent { fill: none; stroke: var(--red); stroke-width: 3; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .6; }
 .mark { opacity: 0; transition: opacity .4s; }
 .mark circle { fill: var(--paper); stroke-width: 3.5; }
@@ -191,6 +191,10 @@ body.show-notes .notes-panel { display: block; }
   transition: flex-grow .9s var(--ease), background-color .5s, border-color .5s;
 }
 .slide.is-active .ph { animation: rise .8s var(--ease) backwards; animation-delay: calc(500ms + var(--d) * 120ms); }
+.ph::before { content: ""; position: absolute; top: -1.5px; left: -1.5px; right: -24px; height: 2px; background: var(--red); z-index: 1; transform-origin: left; transform: scaleX(0); }
+.ph:last-of-type::before { right: -1.5px; }
+.slide.is-active .ph::before { transform: none; transition: transform .9s var(--ease) calc(900ms + var(--d) * 250ms); }
+.slide:not(.is-active) .ph::before { transition: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 .ph-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
 .node { display: flex; align-items: center; gap: 14px; margin-top: -22px; position: relative; z-index: 2; }
@@ -242,7 +246,6 @@ body.show-notes .notes-panel { display: block; }
 .road-foot { position: relative; margin-top: 26px; height: 64px; }
 .road-foot > * { position: absolute; left: 0; top: 0; transition: opacity .6s var(--ease), transform .7s var(--ease); }
 .hint { margin: 18px 0 0; font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
-.hint::after { content: " →"; color: var(--red); }
 .has-focus .hint { left: auto; right: 0; }
 .is-sum .hint { opacity: 0; }
 .road-sum { display: flex; align-items: baseline; gap: 22px; opacity: 0; transform: translateY(14px); }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=14">
+  <link rel="stylesheet" href="assets/deck.css?v=15">
 </head>
 <body>
 
@@ -73,18 +73,17 @@
           <g class="ticks">
             <text x="40" y="462">0</text><text x="400" y="462" text-anchor="middle" class="t-strong">18 min</text>
             <text x="740" y="462" text-anchor="middle" class="t-strong">35 min</text>
-            <text x="16" y="36" text-anchor="end">100%</text><text x="16" y="236" text-anchor="end">50%</text>
+            <text x="16" y="36" text-anchor="end">100%</text><text x="16" y="236" text-anchor="end">50%</text><text x="16" y="436" text-anchor="end">0%</text>
           </g>
 
           <g clip-path="url(#clockClip)">
-            <path fill="url(#curveArea)" d="M40,30 C160,31.5 320,48 400,66 C500,90 640,250 740,294 L940,294 L940,430 L40,430Z"/>
             <path id="curvePath" fill="none" stroke="url(#curveInk)" stroke-width="6" stroke-linecap="round"
                   d="M40,30 C160,31.5 320,48 400,66 C500,90 640,250 740,294"/>
             <path class="latent" d="M740,294 L940,294"/>
           </g>
 
-          <g class="mark m18"><circle cx="400" cy="66" r="9"/><text x="380" y="52" text-anchor="end">91%</text></g>
-          <g class="mark m35"><circle cx="740" cy="294" r="9"/><text x="764" y="290">34%</text></g>
+          <g class="mark m18"><circle cx="400" cy="66" r="9"/><text x="382" y="114" text-anchor="end">91%</text></g>
+          <g class="mark m35"><circle cx="740" cy="294" r="9"/><text x="762" y="270">34%</text></g>
           <circle id="clockDot" class="dot" cx="40" cy="30" r="12"/>
 
           <g class="drop">
@@ -207,10 +206,9 @@
 
     <!-- 4 · Roadmap: overview → each phase → total -->
     <section class="slide s-road" data-title="The plan" data-secs="30" data-part="3" data-part-name="Business" data-steps="4">
-      <h2 class="reveal">Three phases. Each one <span class="hl">proves</span> the next.</h2>
+      <h2 class="reveal">Three <span class="hl">phases.</span></h2>
 
       <div class="phases">
-        <div class="track" aria-hidden="true"><i></i></div>
 
         <article class="ph" style="--d:0">
           <div class="ph-main">
@@ -258,7 +256,7 @@
 
         <article class="ph" style="--d:2">
           <div class="ph-main">
-            <div class="node"><span>3</span><b>Winter 2 →</b></div>
+            <div class="node"><span>3</span><b>Winter 2+</b></div>
             <h3>Roll-out</h3>
             <p class="goal">More and more ski areas, each with 1 to 4 rented stations.</p>
             <div class="cost"><span data-count="58000" data-delay="1100">58 000</span><small>CHF / station</small></div>
@@ -340,8 +338,6 @@
           <p>CHF per year by ski area size · 1, 2 or 4 stations</p>
         </div>
       </div>
-
-      <p class="closer fade-up" style="--delay:1700ms"><b>Buried people pay nothing,</b> so nobody waits to call for help.</p>
 
       <aside class="notes">“For the ski area that’s about one percent of its lift revenue. For us it’s a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
     </section>
@@ -463,6 +459,8 @@
               <a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>.</li>
             <li><b>91% at 18 min, 34% at 35 min, median burial 35 min, survival by burial time:</b> Haegeli et al., CMAJ 2011;183(7):789–795
               (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
+            <li><b>461 people buried 36 min or longer, 16% survived</b> (of 946 complete burials in Switzerland, 1980–2005):
+              Haegeli et al., CMAJ 2011, Table 2 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
             <li><b>Suffocation is the main cause of death</b> (72% of autopsied victims):
               <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">scoping review, PMC12506530</a>.</li>
           </ul>
@@ -486,7 +484,7 @@
           <ul>
             <li><b>TAM / SAM / SOM, revenue, sites and valuation:</b> team assumptions, Nov 2026. Multiples of 3–6× revenue, because of hardware, a seasonal niche market and slow sales cycles.</li>
             <li><b>ETH Pioneer Fellowship:</b> CHF 120k for 12 months (deep-tech track), per the 2026 call.</li>
-            <li><b>Venture Kick:</b> up to CHF 150k in three stages (10k → 40k → 100k).</li>
+            <li><b>Venture Kick:</b> up to CHF 150k in three stages (10k, 40k and 100k).</li>
             <li><b>Pre-seed to Series B:</b> Kickfund, Swiss and European deep-tech, climate, growth and corporate VCs: team plan.</li>
           </ul>
         </div>
@@ -518,6 +516,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=14"></script>
+<script src="assets/deck.js?v=15"></script>
 </body>
 </html>
