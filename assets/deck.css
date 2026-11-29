@@ -416,10 +416,9 @@ body.show-notes .notes-panel { display: block; }
 .sites text { text-anchor: middle; fill: var(--ink-3); font-size: 14px; }
 
 /* ======================= part 4 · verified funding roadmap ======================= */
-.froad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 36px; }
+.froad { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr; margin-top: 36px; }
 .fcol { position: relative; display: flex; flex-direction: column; padding-top: 16px; opacity: 0; transform: translateY(16px); }
-.fcol::before { content: ""; position: absolute; left: 0; right: -18px; top: 0; height: 3px; background: var(--ink); transform-origin: left; transform: scaleX(0); }
-.fcol:last-child::before { right: 0; }
+.fcol::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); transform-origin: left; transform: scaleX(0); }
 .slide.is-active .fcol { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(500ms + var(--c) * 230ms); }
 .slide.is-active .fcol::before { transform: none; transition: transform .7s var(--ease) calc(400ms + var(--c) * 230ms); }
 .slide:not(.is-active) .fcol, .slide:not(.is-active) .fcol::before { transition: none; }
@@ -444,6 +443,34 @@ body.show-notes .notes-panel { display: block; }
 .flegend span { display: inline-flex; align-items: center; }
 .flegend .dash { display: inline-block; width: 26px; height: 14px; margin-right: 8px; border: 1.5px dashed #8c8c8c; }
 .flegend .muted { margin-left: auto; color: var(--ink-3); }
+
+/* arrows between steps (funding + revenue) */
+.farrow { position: relative; display: block; height: 24px; margin-top: 24px; }
+.farrow::before { content: ""; position: absolute; left: 9px; right: 13px; top: 11px; height: 3px; background: var(--red); transform-origin: left; transform: scaleX(0); }
+.farrow::after { content: ""; position: absolute; right: 10px; top: 6px; width: 11px; height: 11px; border-top: 3px solid var(--red); border-right: 3px solid var(--red); transform: rotate(45deg); opacity: 0; }
+.slide.is-active .farrow::before { transform: none; transition: transform .45s var(--ease) calc(800ms + var(--c) * 230ms); }
+.slide.is-active .farrow::after { opacity: 1; transition: opacity .2s calc(1150ms + var(--c) * 230ms); }
+.slide:not(.is-active) .farrow::before, .slide:not(.is-active) .farrow::after { transition: none; }
+
+/* ======================= part 4 · revenue ======================= */
+.s-rev h2 { font-size: 72px; }
+.rsteps { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr 44px 1fr; margin-top: 50px; }
+.rsteps .farrow { margin-top: 315px; }
+.rs { display: flex; flex-direction: column; opacity: 0; transform: translateY(16px); }
+.slide.is-active .rs { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .8s var(--ease); transition-delay: calc(500ms + var(--c) * 230ms); }
+.slide:not(.is-active) .rs { transition: none; }
+.ry { font-size: 13px; font-weight: 800; letter-spacing: .18em; color: var(--red); }
+.rbar { position: relative; height: 250px; margin-top: 12px; border-bottom: 2px solid var(--ink); }
+.rbar i { position: absolute; left: 0; width: 64px; bottom: 0; height: max(4px, calc(var(--h) * 250px)); background: var(--ink); transform-origin: 50% 100%; transform: scaleY(0); }
+.rbar i.range { background: var(--red-soft); outline: 1.5px dashed var(--red); outline-offset: -1.5px; }
+.slide.is-active .rbar i { transform: none; transition: transform 1s var(--ease) calc(900ms + var(--c) * 230ms); }
+.slide:not(.is-active) .rbar i { transition: none; }
+.rv { margin-top: 18px; font-size: 62px; font-weight: 800; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+.rs.last .rv { color: var(--red); }
+.rl { margin-top: 6px; font-size: 14px; color: var(--ink-3); }
+.rsite { margin-top: 14px; font-size: 22px; font-weight: 700; }
+.rval { margin-top: 4px; font-size: 17px; color: var(--ink-2); }
+.rnote { margin: 34px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-3); }
 
 /* ======================= part 4 · closing ======================= */
 .s-close { justify-content: center; padding-bottom: 150px; }
