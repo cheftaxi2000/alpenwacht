@@ -7,6 +7,7 @@ A plain static site (HTML + CSS + a little JS, no build step) for sharing inform
 | Home | `index.html` |
 | Reason to develop | `reason-to-develop.html` |
 | Pitch (slides) | `pitch.html` |
+| Funding roadmap | `funding.html` |
 
 Shared styles are in `assets/style.css`. The chart tooltips and the slope illustration on
 "Reason to develop" are in `assets/reason.js`.

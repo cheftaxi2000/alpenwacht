@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=21">
+  <link rel="stylesheet" href="assets/deck.css?v=24">
 </head>
 <body>
 
@@ -133,8 +133,9 @@
         </g>
         <g class="m-call">
           <text class="c-big" x="744" y="118"><tspan data-count="461" data-delay="1500">461</tspan> people</text>
-          <text class="c-txt" x="746" y="164">almost half, waited longer than 35 minutes.</text>
-          <text class="c-hot" x="746" y="202">Only 16% of them survived.</text>
+          <text class="c-txt" x="746" y="160">almost half, were buried longer than 35 min,</text>
+          <text class="c-txt" x="746" y="192">many of them for hours.</text>
+          <text class="c-hot" x="746" y="234">Only 16% of them survived.</text>
         </g>
         <g class="m-axis">
           <text x="0" y="386">≤ 10 min</text><text x="341.3" y="386">11–20</text>
@@ -143,7 +144,7 @@
         </g>
       </svg>
 
-      <aside class="notes">“And help arrives too late. The median burial in Switzerland lasts 35 minutes. Almost half waited longer, and only 16 percent of them survived.”</aside>
+      <aside class="notes">“And help arrives too late. The median burial in Switzerland lasts 35 minutes. Almost half were buried longer, many of them for hours, and only 16 percent of them survived.”</aside>
     </section>
 
     <!-- ===================== PART 2 · THE SOLUTION ===================== -->
@@ -430,9 +431,10 @@
         <div class="fcol" style="--c:1">
           <div class="fy"><b>2028</b><span>Pre-seed</span></div>
           <ul>
-            <li><em class="t-l">Loan</em><b>Venture Kick 3</b><span>CHF 100k</span></li>
-            <li><em class="t-e">Equity</em><b>Kickfund</b><span>up to CHF 850k</span></li>
+            <li><em class="t-l">Loan</em><b>Venture Kick 3</b><span>CHF 100k + Kickfund 100k</span></li>
             <li><em class="t-g">Grant</em><b>Innosuisse</b><span>up to 70% of project costs</span></li>
+            <li><em class="t-g">Prize</em><b>W.A. de Vigier</b><span>CHF 120k, once incorporated</span></li>
+            <li class="est"><em class="t-e">Equity</em><b>Pre-seed round</b><span>Swiss early-stage investors</span></li>
           </ul>
           <div class="ft"><small>Target</small><b>≈ 1M</b></div>
         </div>
@@ -440,6 +442,7 @@
           <div class="fy"><b>2029</b><span>Seed</span></div>
           <ul>
             <li class="est"><em class="t-e">Equity</em><b>Seed round</b><span>Swiss deep-tech VCs + strategic partner</span></li>
+            <li><em class="t-e">Equity</em><b>Kickfund</b><span>up to CHF 250k, max 20% of the round</span></li>
             <li><em class="t-g">Grant</em><b>Eurostars</b><span>50% of costs, with an EU partner</span></li>
           </ul>
           <div class="ft"><small>Target</small><b>2–3M</b></div>
@@ -449,6 +452,7 @@
           <ul>
             <li><em class="t-g">Grant</em><b>EIC Accelerator</b><span>up to EUR 2.5M</span></li>
             <li class="est"><em class="t-e">Equity</em><b>Series A</b><span>European deep-tech VCs</span></li>
+            <li><em class="t-e">Equity</em><b>Kickfund</b><span>up to CHF 500k, max 20% of the round</span></li>
           </ul>
           <div class="ft"><small>Target</small><b>6–10M</b></div>
         </div>
@@ -462,14 +466,14 @@
       </div>
 
       <div class="flegend fade-up" style="--delay:2400ms">
-        <span><em class="t-g">Grant</em>no dilution</span>
+        <span><em class="t-g">Grant</em>grant or prize, no dilution</span>
         <span><em class="t-l">Loan</em>converts into equity</span>
         <span><em class="t-e">Equity</em>dilution</span>
         <span><i class="dash"></i>target, not confirmed</span>
         <span class="muted">CHF · years are planning assumptions</span>
       </div>
 
-      <aside class="notes">“We start without giving away equity: Venture Kick, then the InnoBooster grant of up to 150,000 francs, and the ETH Pioneer Fellowship if we qualify. In 2028 we incorporate: Venture Kick stage three, up to 850,000 from Kickfund, and an Innosuisse project that covers up to 70 percent of our costs. Then a seed round, and from 2030 the EIC Accelerator and a Series A. Those rounds are targets, not promises.”</aside>
+      <aside class="notes">“We start without giving away equity: Venture Kick, then the InnoBooster grant of up to 150,000 francs, and the ETH Pioneer Fellowship if we qualify. In 2028 we incorporate: Venture Kick stage three with a matching Kickfund loan, an Innosuisse project that covers up to 70 percent of our costs, and a pre-seed round. Then a seed round, and from 2030 the EIC Accelerator and a Series A. Those rounds are targets, not promises.”</aside>
     </section>
 
     <!-- Closing (≈6 s) -->
@@ -494,7 +498,7 @@
               <a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>.</li>
             <li><b>91% at 18 min, 34% at 35 min, median burial 35 min, survival by burial time:</b> Haegeli et al., CMAJ 2011;183(7):789–795
               (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
-            <li><b>461 people buried 36 min or longer, 16% survived</b> (of 946 complete burials in Switzerland, 1980–2005):
+            <li><b>461 people buried 36 min or longer, 16% survived</b> (of 946 complete burials in Switzerland, 1980–2005; median burial 35 min, interquartile range 12–120 min):
               Haegeli et al., CMAJ 2011, Table 2 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
             <li><b>Suffocation is the main cause of death</b> (72% of autopsied victims):
               <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">scoping review, PMC12506530</a>.</li>
@@ -512,9 +516,9 @@
         <div>
           <h4>Market &amp; funding</h4>
           <ul>
-            <li><b>Venture Kick:</b> CHF 10k grant, then 40k and 100k convertible loans; Kickfund up to CHF 850k equity after stage 3
+            <li><b>Venture Kick:</b> CHF 10k grant, then 40k and 100k convertible loans. <b>Kickfund:</b> up to CHF 850k in tranches (100k with stage 3, up to 250k at seed, up to 500k at Series A)
               (<a href="https://www.venturekick.ch/getthekick">venturekick.ch</a>).</li>
-            <li><b>InnoBooster:</b> up to CHF 150k grant after Venture Kick stage 2 (<a href="https://www.grstiftung.ch/en/area-activity/innobooster.html">Gebert Rüf Stiftung</a>).</li>
+            <li><b>InnoBooster:</b> up to CHF 150k grant after Venture Kick stage 2 (<a href="https://www.grstiftung.ch/en/area-activity/innobooster.html">Gebert Rüf Stiftung</a>). <b>W.A. de Vigier:</b> CHF 120k prize for Swiss GmbH/AG (<a href="https://devigier.ch/apply/">devigier.ch</a>).</li>
             <li><b>ETH Pioneer Fellowship:</b> CHF 120k / 12 months; ETH Master’s or PhD students and researchers, host professor, ETH research
               (<a href="https://entrepreneurship.ethz.ch/startups-spinoffs/find-offers-programs-space-grants-for-entrepreneurs/pioneer-fellowship.html">ETH</a>).</li>
             <li><b>Innosuisse start-up projects:</b> up to 70% of project costs (<a href="https://www.innosuisse.admin.ch/en/start-up-innovation-projects">Innosuisse</a>).
@@ -552,6 +556,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=21"></script>
+<script src="assets/deck.js?v=24"></script>
 </body>
 </html>

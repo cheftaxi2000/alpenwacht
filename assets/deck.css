@@ -416,7 +416,7 @@ body.show-notes .notes-panel { display: block; }
 .sites text { text-anchor: middle; fill: var(--ink-3); font-size: 14px; }
 
 /* ======================= part 4 · verified funding roadmap ======================= */
-.froad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 48px; }
+.froad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 36px; }
 .fcol { position: relative; display: flex; flex-direction: column; padding-top: 16px; opacity: 0; transform: translateY(16px); }
 .fcol::before { content: ""; position: absolute; left: 0; right: -18px; top: 0; height: 3px; background: var(--ink); transform-origin: left; transform: scaleX(0); }
 .fcol:last-child::before { right: 0; }
