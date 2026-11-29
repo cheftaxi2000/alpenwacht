@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reason to develop · ALPENWACHT</title>
+  <meta name="description" content="How avalanches are predicted today, and what new data a drone adds.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">ALPENWACHT<span>team notes</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="reason-to-develop.html" aria-current="page">Reason to develop</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="eyebrow">Why we build ALPENWACHT</p>
+    <h1>Reason to develop</h1>
+    <p class="lede">
+      Today's avalanche forecasts rest on <strong>points</strong> (stations), <strong>pixels</strong> (satellites)
+      and <strong>people</strong> (observers). Nothing measures the actual slope every morning. A drone can.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><div class="value">191</div><div class="label">automatic IMIS stations for the whole Swiss Alps</div></div>
+      <div class="stat"><div class="value">≈ 11 km</div><div class="label">typical distance between two stations</div></div>
+      <div class="stat"><div class="value">149</div><div class="label">warning regions in the bulletin, with one danger level each</div></div>
+      <div class="stat"><div class="value">≈ 20</div><div class="label">avalanche deaths per year in Switzerland (20-year average)</div></div>
+    </div>
+  </section>
+
+  <!-- 1. TODAY'S TOOLBOX -->
+  <section class="block" id="today">
+    <h2><span class="n">1</span>How avalanches are predicted today</h2>
+    <p class="sub">Six kinds of input reach the SLF forecasters in Davos. Each one is good at something, and each one has a blind spot.</p>
+
+    <div class="cards">
+      <article class="card">
+        <span class="tag">~1 km grid</span>
+        <h3>Weather models</h3>
+        <p class="who">MeteoSwiss ICON-CH1</p>
+        <p class="row"><b>Gives</b>Forecast of new snow, wind and temperature.</p>
+        <p class="row miss"><b>Misses</b>Where the wind actually dropped the snow.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Point</span>
+        <h3>IMIS stations</h3>
+        <p class="who">191 automatic stations (SLF and cantons)</p>
+        <p class="row"><b>Gives</b>Snow depth, wind and temperature every 30 min.</p>
+        <p class="row miss"><b>Misses</b>Everything between stations, which mostly sit on flat sites.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Point</span>
+        <h3>Snowpack model</h3>
+        <p class="who">SNOWPACK, run at each station</p>
+        <p class="row"><b>Gives</b>Simulated snow layers, including weak layers.</p>
+        <p class="row miss"><b>Misses</b>Steep slopes and aspects that the station doesn't represent.</p>
+      </article>
+      <article class="card">
+        <span class="tag">People</span>
+        <h3>Observers &amp; snow pits</h3>
+        <p class="who">~200 SLF observers</p>
+        <p class="row"><b>Gives</b>Layers, stability tests and avalanche reports.</p>
+        <p class="row miss"><b>Misses</b>Dangerous terrain, nights, storms and bad visibility.</p>
+      </article>
+      <article class="card">
+        <span class="tag">One path</span>
+        <h3>Avalanche radar &amp; infrasound</h3>
+        <p class="who">e.g. Geopraevent, Wyssen</p>
+        <p class="row"><b>Gives</b>Detects a release within seconds and can close a road.</p>
+        <p class="row miss"><b>Misses</b>What builds up before a release. Covers one path, at ~250–300k CHF each.</p>
+      </article>
+      <article class="card">
+        <span class="tag">10–20 m pixel</span>
+        <h3>Satellites</h3>
+        <p class="who">Sentinel-1 radar, Sentinel-2 optical</p>
+        <p class="row"><b>Gives</b>Snow cover, plus avalanche debris after big events (7,361 mapped in Jan 2018).</p>
+        <p class="row miss"><b>Misses</b>Snow depth and small avalanches. There are days between passes, and optical can't see through clouds.</p>
+      </article>
+    </div>
+
+    <div class="flow" aria-label="Flow from inputs to bulletin">
+      <div class="step"><b>6 inputs</b>points, grids, pixels, people</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step"><b>SLF forecasters</b>combine the inputs using experience</div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="step out"><b>Avalanche bulletin</b><span>Danger level 1–5 per region · 17:00, update 08:00</span></div>
+    </div>
+
+    <p class="callout">
+      The bulletin is <b>regional</b>. A ski patrol or road service deciding about <b>one slope</b> at 07:00
+      still has to fill the gap with experience and a look out of the window.
+    </p>
+  </section>
+
+  <!-- 2. THE EMPTY CORNER -->
+  <section class="block" id="gap">
+    <h2><span class="n">2</span>The empty corner</h2>
+    <p class="sub">Every tool trades detail for freshness. None of them today is both sharp <i>and</i> fresh.</p>
+
+    <figure class="figure" style="margin:0">
+      <div class="legend">
+        <span class="key"><span class="dot today"></span>Today's tools</span>
+        <span class="key"><span class="dot drone"></span>Drone (ALPENWACHT)</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="key"><span class="dot filled"></span>measures snow depth</span>
+        <span class="key"><span class="dot hollow"></span>no snow depth</span>
+      </div>
+
+      <div class="chart-wrap" id="chartWrap">
+        <div class="chart-scroll">
+        <svg class="chart" viewBox="0 0 760 430" role="img"
+             aria-labelledby="chartTitle chartDesc">
+          <title id="chartTitle">Detail versus freshness of snow data</title>
+          <desc id="chartDesc">Scatter on two log axes. Horizontal: size of one measured cell, from 10 km to 1 cm. Vertical: how often new data arrives, from every 10 minutes to every few years. Today's tools sit either at the fresh but coarse side (stations, weather model) or at the sharp but rare side (satellites, laser scan). The top-right corner, sharp and fresh, holds only the drone.</desc>
+
+          <!-- empty corner: sharper than 10 m AND fresher than 1 day -->
+          <rect class="corner" x="434.6" y="30" width="295.4" height="134.9" rx="8"/>
+          <text class="corner-t" x="446" y="52">Sharp and fresh</text>
+          <text class="corner-s" x="446" y="68">no current tool gets here</text>
+
+          <!-- grid: vertical (cell size) -->
+          <g class="grid">
+            <line x1="139.2" y1="30" x2="139.2" y2="370"/>
+            <line x1="237.7" y1="30" x2="237.7" y2="370"/>
+            <line x1="336.2" y1="30" x2="336.2" y2="370"/>
+            <line x1="434.6" y1="30" x2="434.6" y2="370"/>
+            <line x1="533.1" y1="30" x2="533.1" y2="370"/>
+            <line x1="631.5" y1="30" x2="631.5" y2="370"/>
+            <line x1="730" y1="30" x2="730" y2="370"/>
+            <!-- horizontal (freshness) -->
+            <line x1="90" y1="42.6" x2="730" y2="42.6"/>
+            <line x1="90" y1="86.7" x2="730" y2="86.7"/>
+            <line x1="90" y1="164.9" x2="730" y2="164.9"/>
+            <line x1="90" y1="212.8" x2="730" y2="212.8"/>
+            <line x1="90" y1="248.9" x2="730" y2="248.9"/>
+            <line x1="90" y1="310.1" x2="730" y2="310.1"/>
+          </g>
+          <line class="axis" x1="90" y1="370" x2="730" y2="370"/>
+          <line class="axis" x1="90" y1="30" x2="90" y2="370"/>
+
+          <!-- x ticks -->
+          <g class="tick" text-anchor="middle">
+            <text x="139.2" y="390">10 km</text>
+            <text x="237.7" y="390">1 km</text>
+            <text x="336.2" y="390">100 m</text>
+            <text x="434.6" y="390">10 m</text>
+            <text x="533.1" y="390">1 m</text>
+            <text x="631.5" y="390">10 cm</text>
+            <text x="730" y="390">1 cm</text>
+          </g>
+          <!-- y ticks -->
+          <g class="tick" text-anchor="end">
+            <text x="82" y="46.6">10 min</text>
+            <text x="82" y="90.7">1 hour</text>
+            <text x="82" y="168.9">1 day</text>
+            <text x="82" y="216.8">1 week</text>
+            <text x="82" y="252.9">1 month</text>
+            <text x="82" y="314.1">1 year</text>
+          </g>
+          <!-- axis titles -->
+          <text class="ttl" x="90" y="418">← coarser</text>
+          <text class="ttl" x="410" y="418" text-anchor="middle">Size of one measured cell</text>
+          <text class="ttl" x="730" y="418" text-anchor="end">sharper →</text>
+          <text class="ttl" transform="translate(18 200) rotate(-90)" text-anchor="middle">New data every …   (fresher ↑)</text>
+
+          <!-- IMIS -->
+          <g class="pt" tabindex="0" data-tip="IMIS stations|One point, ~11 km apart|New data every 30 min|Snow depth: yes, but only at that point">
+            <circle class="hit" cx="135.2" cy="69.6" r="16"/>
+            <circle class="m-today" cx="135.2" cy="69.6" r="6"/>
+            <text class="lbl" x="149" y="66">IMIS stations</text>
+            <text class="lbl2" x="149" y="81">one point every ~11 km</text>
+          </g>
+
+          <!-- Weather model -->
+          <g class="pt" tabindex="0" data-tip="Weather model (ICON-CH1)|~1 km grid|New run every 3 h|Snow depth: no (forecast of new snow)">
+            <circle class="hit" cx="237.7" cy="113.7" r="16"/>
+            <circle class="m-today-h" cx="237.7" cy="113.7" r="5.5"/>
+            <text class="lbl" x="251" y="110">Weather model</text>
+            <text class="lbl2" x="251" y="125">forecast, ~1 km grid</text>
+          </g>
+
+          <!-- Sentinel-1 -->
+          <g class="pt" tabindex="0" data-tip="Sentinel-1 radar|~20 m resolution, sees through clouds|A pass every ~1.5–6 days|Snow depth: no (snow cover, wet snow, avalanche debris)">
+            <line class="whisk" x1="405" y1="174.9" x2="405" y2="209"/>
+            <circle class="hit" cx="405" cy="191.9" r="16"/>
+            <circle class="m-today-h" cx="405" cy="191.9" r="5.5"/>
+            <text class="lbl" x="392" y="188" text-anchor="end">Sentinel-1 radar</text>
+            <text class="lbl2" x="392" y="203" text-anchor="end">snow cover &amp; debris</text>
+          </g>
+
+          <!-- Sentinel-2 -->
+          <g class="pt" tabindex="0" data-tip="Sentinel-2 optical|10 m pixels|Every 5 days, but only when cloud-free|Snow depth: no (snow cover only)">
+            <line class="whisk" x1="434.6" y1="204.5" x2="434.6" y2="238.6"/>
+            <circle class="hit" cx="434.6" cy="204.5" r="16"/>
+            <circle class="m-today-h" cx="434.6" cy="204.5" r="5.5"/>
+            <text class="lbl" x="448" y="208">Sentinel-2 optical</text>
+            <text class="lbl2" x="448" y="223">5 days, if no clouds</text>
+          </g>
+
+          <!-- swisstopo LiDAR -->
+          <g class="pt" tabindex="0" data-tip="swisstopo laser scan|~0.5 m, snow-free summer terrain|Repeated roughly every 6 years|Snow depth: no, but it is the ground we subtract to get snow depth">
+            <circle class="hit" cx="562.7" cy="330.9" r="16"/>
+            <circle class="m-today-h" cx="562.7" cy="330.9" r="5.5"/>
+            <text class="lbl" x="549" y="327" text-anchor="end">swisstopo laser scan</text>
+            <text class="lbl2" x="549" y="342" text-anchor="end">snow-free terrain, every ~6 years</text>
+          </g>
+
+          <!-- Drone -->
+          <g class="pt" tabindex="0" data-tip="Drone from a Nest (ALPENWACHT)|~5 cm photos → snow depth on a 10–20 cm grid|On demand, map ready in ~30 min|Snow depth: yes, for the whole slope">
+            <circle class="hit" cx="661.2" cy="69.6" r="18"/>
+            <circle class="m-drone" cx="661.2" cy="69.6" r="7.5"/>
+            <text class="lbl" x="650" y="98" text-anchor="middle">Drone</text>
+            <text class="lbl2" x="650" y="113" text-anchor="middle">snow depth, ~5 cm, on demand</text>
+          </g>
+        </svg>
+        </div>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+
+      <p class="note swipe">Swipe the chart sideways to see all of it.</p>
+      <p class="note">Radar and infrasound are left out on purpose: they detect an avalanche while it runs, but don't measure the snow before it. Whiskers show the range between passes.</p>
+
+      <details class="table">
+        <summary>Show as table</summary>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Tool</th><th>Cell size</th><th>New data every</th><th>Snow depth?</th></tr></thead>
+            <tbody>
+              <tr><td>IMIS station</td><td>one point, ~11 km apart</td><td>30 min</td><td>Yes, at that point</td></tr>
+              <tr><td>Weather model</td><td>~1 km</td><td>3 h (new run)</td><td>No, forecast of new snow</td></tr>
+              <tr><td>Sentinel-1 radar</td><td>~20 m</td><td>~1.5–6 days</td><td>No: cover, wet snow, debris</td></tr>
+              <tr><td>Sentinel-2 optical</td><td>10 m</td><td>5 days, if cloud-free</td><td>No: snow cover only</td></tr>
+              <tr><td>swisstopo laser scan</td><td>~0.5 m</td><td>~6 years (summer)</td><td>No: terrain, our reference</td></tr>
+              <tr><td>Drone</td><td>~5 cm photos, 10–20 cm depth grid</td><td>on demand, ~30 min</td><td>Yes, the whole slope</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  </section>
+
+  <!-- 3. ONE SLOPE, THREE VIEWS -->
+  <section class="block" id="views">
+    <h2><span class="n">3</span>One slope, three views</h2>
+    <p class="sub">The same lee slope after a windy night, as each tool sees it.</p>
+
+    <div class="figure">
+      <div class="views">
+        <div class="view">
+          <h3><span class="dot today"></span>Station</h3>
+          <canvas data-view="station" aria-label="Slope shown in one flat colour: one snow depth value for everything"></canvas>
+          <p>One number for the whole slope, measured 4 km away on flat ground.</p>
+        </div>
+        <div class="view">
+          <h3><span class="dot today"></span>Satellite</h3>
+          <canvas data-view="satellite" aria-label="Slope in coarse 10 m pixels: white for snow, grey for rock"></canvas>
+          <p>Snow yes or no in 10 m pixels. No depth and no crack, and only when there are no clouds.</p>
+        </div>
+        <div class="view">
+          <h3><span class="dot drone"></span>Drone</h3>
+          <canvas data-view="drone" aria-label="Slope as a detailed snow depth map showing cornice, wind slab, rock rib, gully and glide crack"></canvas>
+          <p>Snow depth every 10–20 cm, showing the wind slab, cornice, glide crack and rock rib.</p>
+          <div class="scale" aria-hidden="true"><span>0 m</span><span class="bar"></span><span>3 m</span><span class="rock"></span><span>rock</span></div>
+        </div>
+      </div>
+      <p class="note">This is an illustration with made-up values, not real data. Drone snow-depth maps reach 7–15 cm accuracy in SLF field tests.</p>
+    </div>
+  </section>
+
+  <!-- 4. NEW DATA -->
+  <section class="block" id="new">
+    <h2><span class="n">4</span>What only a drone brings</h2>
+    <p class="sub">The drone doesn't just collect more of the same data. It produces types of data that don't exist today.</p>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></div>
+        <h3>Snow depth of the whole slope <span class="pill new">New</span></h3>
+        <p>Photos minus the swisstopo terrain give a depth map with 7–15 cm accuracy. Nobody measures this every day today.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div>
+        <h3>Overnight change map <span class="pill new">New</span></h3>
+        <p>The drone flies the same route every morning and we subtract yesterday's map. That shows where the wind loaded snow: the wind slab, measured instead of guessed.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-6 2 3h5"/></svg></div>
+        <h3>Cornices &amp; glide cracks <span class="pill new">New</span></h3>
+        <p>Size and opening rate in cm per day, instead of "looks bigger than yesterday" through binoculars.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20 9 8l4 6 2-3 7 9z"/><circle cx="19" cy="5" r="2"/><path d="M17.5 6.5 14 10"/></svg></div>
+        <h3>The steep face, head-on <span class="pill">Better</span></h3>
+        <p>An angled camera looks straight at slopes steeper than 40°. Satellites see them squeezed, or not at all in radar shadow.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 10v7"/></svg></div>
+        <h3>Surface temperature <span class="pill">Better</span></h3>
+        <p>The thermal camera shows where the snow surface warms up, which helps time wet-snow avalanches. It only sees the surface.</p>
+      </div>
+      <div class="tile">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div>
+        <h3>Avalanche record in minutes <span class="pill">Better</span></h3>
+        <p>Outline, release zone and deposit volume, also on remote paths nobody watches. The record goes to the StorMe register and lets us check the forecast.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. A STORM MORNING -->
+  <section class="block" id="morning">
+    <h2><span class="n">5</span>A storm morning</h2>
+    <p class="sub">Drone data arrives when the decision is actually made.</p>
+
+    <div class="figure">
+      <div class="timeline">
+        <div class="t-step"><div class="time">03:00</div><p>Snowfall stops. The wind is still blowing.</p></div>
+        <div class="t-step d"><div class="time">05:30</div><p>The Nest launches an automatic SCOUT flight of about 25 min.</p></div>
+        <div class="t-step d"><div class="time">06:15</div><p>The depth and change maps are in the dashboard, and the slope traffic light is updated.</p></div>
+        <div class="t-step"><div class="time">07:00</div><p>The safety service decides whether to open the lift or close the road.</p></div>
+      </div>
+      <div class="without"><b>Without a drone</b>The decision rests on a station 4 km away and on yesterday's 17:00 bulletin. The 08:00 update comes later and is regional. The next satellite pass is 1–6 days away.</div>
+    </div>
+  </section>
+
+  <!-- 6. LIMITS -->
+  <section class="block" id="limits">
+    <h2><span class="n">6</span>Honest limits</h2>
+    <p class="sub">The drone adds the slope-scale picture. It does <b>not</b> replace stations, snow pits, radar or the bulletin.</p>
+    <div class="limits">
+      <div class="limit"><b>Wind over 12 m/s</b><span>The dock can't land the drone, so it doesn't fly.</span></div>
+      <div class="limit"><b>Below −20 °C</b><span>That is the drone's limit. The dock itself works down to −30 °C.</span></div>
+      <div class="limit"><b>Fog, heavy snowfall, föhn storm</b><span>No flight. The satellite and radar layers keep running.</span></div>
+      <div class="limit"><b>Surface only</b><span>The camera can't see weak layers inside the snowpack, and it can't find fully buried people. That needs a transceiver (LVS) or RECCO.</span></div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="band">
+    <h2>So, why develop it?</h2>
+    <ol>
+      <li><b>The gap is real.</b><span>Nothing today measures snow depth across a slope every morning. All we have are points, coarse pixels and people.</span></li>
+      <li><b>The hardware exists.</b><span>Docked drones are off the shelf (DJI Dock 3: −30 to +50 °C, IP56). What's missing is the software: automatic flights, change detection and one dashboard. That's what we build.</span></li>
+      <li><b>Decisions are local and early.</b><span>Road closures and lift openings concern one slope, at 07:00. That is exactly where and when a drone can deliver.</span></li>
+    </ol>
+  </section>
+
+  <footer>
+    <h3>Sources</h3>
+    <ol>
+      <li>SLF, <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/measured-values/description-of-automated-stations/">Description of automated stations</a>: the IMIS network had 191 stations in 2025.</li>
+      <li>SLF, <a href="https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/about-the-avalanche-bulletin/division-into-regions">Division into regions</a>: 149 warning regions.</li>
+      <li>Bühler et al. 2016, <a href="https://tc.copernicus.org/articles/10/1075/2016/">Mapping snow depth in alpine terrain with UASs</a>, The Cryosphere 10: RMSE 7–15 cm.</li>
+      <li>Leinss et al. 2020, <a href="https://nhess.copernicus.org/articles/20/1783/2020/">Snow avalanche detection and mapping … with Sentinel-1</a>, NHESS 20: 7,361 avalanches in January 2018.</li>
+      <li>Sentinel-1 revisit of 6–12 days per orbit, ~36 h when orbits are combined: <a href="https://egusphere.copernicus.org/preprints/2024/egusphere-2024-1510/">SLF-affiliated preprint, 2024</a>.</li>
+      <li>Swissinfo 2025, <a href="https://www.swissinfo.ch/eng/alpine-environment/switzerland-records-below-average-number-of-avalanche-deaths/89165791">avalanche deaths, 20-year average</a>.</li>
+      <li>Our own estimates: station spacing ≈ √(25,000 km² of Swiss Alps ÷ 191). Drone and dock limits come from the DJI Dock 3 and Matrice 4TD specs in our project brief.</li>
+    </ol>
+  </footer>
+</main>
+
+<script src="assets/reason.js"></script>
+</body>
+</html>
