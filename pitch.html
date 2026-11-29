@@ -7,8 +7,8 @@
   <meta name="description" content="Jury pitch slides: part 1 (the problem) and part 3 (business).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/deck.css?v=11">
 </head>
 <body>
 
@@ -21,15 +21,11 @@
 
 <div class="deck">
   <div class="stage" id="stage" data-part="1">
-    <div class="glow glow-cold" aria-hidden="true"></div>
-    <div class="glow glow-warm" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
 
     <!-- ===================== PART 1 · THE PROBLEM ===================== -->
 
     <!-- 1 · Cold open (≈10 s) -->
     <section class="slide s-open" data-title="Every winter" data-secs="10" data-part="1" data-part-name="The problem">
-      <canvas class="snow" aria-hidden="true"></canvas>
       <svg class="mtn" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true">
         <path class="m1" d="M0 170 L150 98 L260 140 L400 40 L540 120 L660 84 L800 0 L950 112 L1070 60 L1210 132 L1350 30 L1490 110 L1600 80 V300 H0Z"/>
         <path class="ridge" d="M0 170 L150 98 L260 140 L400 40 L540 120 L660 84 L800 0 L950 112 L1070 60 L1210 132 L1350 30 L1490 110 L1600 80"/>
@@ -40,7 +36,7 @@
         <div class="open-num"><span data-count="21" data-dur="1900" data-ease="linear" data-delay="700">21</span></div>
         <div class="open-text">
           <h1 class="reveal">people die in avalanches in Switzerland.</h1>
-          <p class="open-serif reveal" style="--base:1500ms"><span class="serif">Every winter.</span></p>
+          <p class="open-hl reveal" style="--base:1500ms">Every winter.</p>
         </div>
       </div>
       <div class="people" id="people" role="img" aria-label="21 figures, one for each avalanche death per year"></div>
@@ -51,21 +47,19 @@
 
     <!-- 2 · The clock (≈12 s) -->
     <section class="slide s-clock" data-title="The clock" data-secs="12" data-part="1" data-part-name="The problem">
-      <h2 class="reveal">Under the snow, a <span class="serif ice">clock</span> starts.</h2>
+      <h2 class="reveal">Under the snow, a <span class="hl">clock</span> starts.</h2>
 
       <div class="clock-row">
         <svg class="curve" viewBox="0 0 960 480" role="img"
              aria-label="Survival of completely buried people in Switzerland: above 91 percent for the first 18 minutes, then a drop to 34 percent by minute 35.">
           <defs>
             <linearGradient id="curveInk" gradientUnits="userSpaceOnUse" x1="40" x2="940" y1="0" y2="0">
-              <stop offset="0" stop-color="#cfe6ff"/>
-              <stop offset=".36" stop-color="#a9d4ff"/>
-              <stop offset=".5" stop-color="#ff8a6b"/>
-              <stop offset=".78" stop-color="#ff4b3e"/>
+              <stop offset="0" stop-color="#111111"/><stop offset=".4" stop-color="#111111"/>
+              <stop offset=".4" stop-color="#e2231a"/><stop offset="1" stop-color="#e2231a"/>
             </linearGradient>
             <linearGradient id="curveArea" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stop-color="#a9d4ff" stop-opacity=".22"/>
-              <stop offset="1" stop-color="#a9d4ff" stop-opacity="0"/>
+              <stop offset="0" stop-color="#111111" stop-opacity=".08"/>
+              <stop offset="1" stop-color="#111111" stop-opacity=".02"/>
             </linearGradient>
             <clipPath id="clockClip"><rect id="clockClipRect" x="0" y="0" width="0" height="480"/></clipPath>
           </defs>
@@ -104,7 +98,7 @@
           <div class="ro-time" id="clockTime">0:00</div>
           <span class="ro-label">Chance to survive</span>
           <div class="ro-pct" id="clockPct">100%</div>
-          <p class="ro-foot">Most don’t die from the fall. <span class="serif">They suffocate.</span></p>
+          <p class="ro-foot">Most don’t die from the fall. <b>They suffocate.</b></p>
         </div>
       </div>
 
@@ -113,7 +107,7 @@
 
     <!-- 3 · Too slow (≈11 s) -->
     <section class="slide s-late" data-title="Too slow" data-secs="11" data-part="1" data-part-name="The problem">
-      <h2 class="reveal">Help arrives <span class="serif alarm">too late.</span></h2>
+      <h2 class="reveal">Help arrives <span class="hl">too late.</span></h2>
       <p class="lede fade-up" style="--delay:700ms">Median time under the snow in Switzerland: <b>35 minutes.</b></p>
 
       <svg class="mekko" viewBox="0 0 1360 400" role="img"
@@ -157,7 +151,7 @@
 
     <!-- 4 · Roadmap: overview → each phase → total -->
     <section class="slide s-road" data-title="The plan" data-secs="30" data-part="3" data-part-name="Business" data-steps="4">
-      <h2 class="reveal">Three phases. Each one <span class="serif signal">proves</span> the next.</h2>
+      <h2 class="reveal">Three phases. Each one <span class="hl">proves</span> the next.</h2>
 
       <div class="phases">
         <div class="track" aria-hidden="true"><i></i></div>
@@ -234,7 +228,7 @@
         <p class="hint">Click to open phase 1</p>
         <div class="road-sum">
           <b>73 000 CHF</b>
-          <span>take us from a prototype to a <span class="serif">running station on a real mountain.</span></span>
+          <span>take us from a prototype to a <b>running station on a real mountain.</b></span>
         </div>
       </div>
 
@@ -247,7 +241,7 @@
 
     <!-- 5 · Unit economics (≈13 s) -->
     <section class="slide s-money" data-title="Pays for itself" data-secs="13" data-part="3" data-part-name="Business">
-      <h2 class="reveal">Every station pays for itself<br>in under <span class="serif signal">2½&nbsp;years.</span></h2>
+      <h2 class="reveal">Every station pays for itself<br>in under <span class="hl">2½&nbsp;years.</span></h2>
 
       <div class="kpis">
         <div class="kpi fade-up" style="--delay:700ms">
@@ -291,7 +285,7 @@
         </div>
       </div>
 
-      <p class="closer fade-up" style="--delay:1700ms"><span class="serif">Buried people pay nothing,</span> so nobody waits to call for help.</p>
+      <p class="closer fade-up" style="--delay:1700ms"><b>Buried people pay nothing,</b> so nobody waits to call for help.</p>
 
       <aside class="notes">“For the ski area that’s about one percent of its lift revenue. For us it’s a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
     </section>
@@ -354,6 +348,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=8"></script>
+<script src="assets/deck.js?v=11"></script>
 </body>
 </html>

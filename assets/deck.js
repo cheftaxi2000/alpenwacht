@@ -104,7 +104,7 @@
       dot.setAttribute('cx', x); dot.setAttribute('cy', y);
       tEl.textContent = Math.floor(m) + ':' + String(Math.floor((m % 1) * 60)).padStart(2, '0');
       pEl.textContent = Math.round(pct) + '%';
-      pEl.style.color = mix('cfe6ff', 'ff4b3e', Math.min(1, Math.max(0, (100 - pct) / 66)));
+      pEl.style.color = mix('111111', 'e2231a', Math.min(1, Math.max(0, (100 - pct) / 66)));
       sl.classList.toggle('past18', m >= 18);
       sl.classList.toggle('past35', m >= 35);
     };

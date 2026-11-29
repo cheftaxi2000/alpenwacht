@@ -20,8 +20,8 @@ Phases 2 and 4 go between them later; every slide has `data-phase` so the phase 
 - → / Space / clicker: next slide · ←: back · F: fullscreen · N: speaker notes with a 45 s stopwatch per phase · R: reset it
 - `pitch.html#3` opens slide 3 directly.
 
-Design: Inter Tight + Instrument Serif (Google Fonts). Part 1 is cold (glacier blue, red only for losses),
-part 3 is warm (rescue orange). One highlighted word per headline, in italic serif.
+Design: Swiss poster style. Paper, black ink and one red (#e2231a), Inter Tight only.
+No glows or gradients; emphasis comes from size, weight and red.
 
 ## Publish on GitHub Pages
 
