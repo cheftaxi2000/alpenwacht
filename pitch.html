@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=19">
+  <link rel="stylesheet" href="assets/deck.css?v=21">
 </head>
 <body>
 
@@ -412,60 +412,64 @@
       <aside class="notes">“The market: about 21 million francs a year in Switzerland, about 150 million worldwide. We aim for 1.5 million in five years and 10 to 20 million worldwide in ten.”</aside>
     </section>
 
-    <!-- Funding roadmap (≈25 s) -->
+    <!-- Funding roadmap, verified programmes (≈25 s) -->
     <section class="slide s-fund" data-title="Funding" data-secs="25" data-part="4" data-part-name="Funding">
-      <h2 class="reveal">From zero to <span class="hl">CHF 20M</span> a year in 10 years.</h2>
-      <p class="lede fade-up" style="--delay:600ms">Step one is non-dilutive: <b>ETH Pioneer Fellowship + Venture Kick.</b></p>
+      <h2 class="reveal">Grants first. <span class="hl">Investors</span> later.</h2>
 
-      <svg class="fund" viewBox="0 0 1360 470" role="img"
-           aria-label="Funding rounds: grants up to CHF 0.27 million in 2027, pre-seed up to 0.85 million in 2028, seed 2 to 3 million in 2029, Series A 6 to 10 million in 2031, Series B 15 to 25 million in 2033 to 2034. Recurring revenue: 0.05 million in 2028, 0.7 in 2029, 2.5 in 2031, 10 in 2033, 10 to 20 million in 2036.">
-        <!-- legend -->
-        <g class="f-legend">
-          <rect x="1150" y="22" width="14" height="14"/><text x="1174" y="34">recurring revenue</text>
-          <rect x="1150" y="46" width="14" height="14" class="lg-red"/><text x="1174" y="58">funding round</text>
-          <text x="1150" y="82" class="lg-grey">valuation in grey</text>
-          <text x="1150" y="104" class="lg-grey">CHF million</text>
-        </g>
+      <div class="froad">
+        <div class="fcol" style="--c:0">
+          <div class="fy"><b>2027</b><span>Grants &amp; validation</span></div>
+          <ul>
+            <li><em class="t-g">Grant</em><b>Venture Kick 1</b><span>CHF 10k</span></li>
+            <li><em class="t-l">Loan</em><b>Venture Kick 2</b><span>CHF 40k</span></li>
+            <li><em class="t-g">Grant</em><b>InnoBooster</b><span>up to CHF 150k</span></li>
+            <li class="cond"><em class="t-g">Grant</em><b>ETH Pioneer</b><span>CHF 120k, if eligible</span></li>
+          </ul>
+          <div class="ft"><small>Target</small><b>≈ 0.2M</b></div>
+        </div>
+        <div class="fcol" style="--c:1">
+          <div class="fy"><b>2028</b><span>Pre-seed</span></div>
+          <ul>
+            <li><em class="t-l">Loan</em><b>Venture Kick 3</b><span>CHF 100k</span></li>
+            <li><em class="t-e">Equity</em><b>Kickfund</b><span>up to CHF 850k</span></li>
+            <li><em class="t-g">Grant</em><b>Innosuisse</b><span>up to 70% of project costs</span></li>
+          </ul>
+          <div class="ft"><small>Target</small><b>≈ 1M</b></div>
+        </div>
+        <div class="fcol" style="--c:2">
+          <div class="fy"><b>2029</b><span>Seed</span></div>
+          <ul>
+            <li class="est"><em class="t-e">Equity</em><b>Seed round</b><span>Swiss deep-tech VCs + strategic partner</span></li>
+            <li><em class="t-g">Grant</em><b>Eurostars</b><span>50% of costs, with an EU partner</span></li>
+          </ul>
+          <div class="ft"><small>Target</small><b>2–3M</b></div>
+        </div>
+        <div class="fcol" style="--c:3">
+          <div class="fy"><b>2030–31</b><span>Series A</span></div>
+          <ul>
+            <li><em class="t-g">Grant</em><b>EIC Accelerator</b><span>up to EUR 2.5M</span></li>
+            <li class="est"><em class="t-e">Equity</em><b>Series A</b><span>European deep-tech VCs</span></li>
+          </ul>
+          <div class="ft"><small>Target</small><b>6–10M</b></div>
+        </div>
+        <div class="fcol" style="--c:4">
+          <div class="fy"><b>2033–34</b><span>Series B</span></div>
+          <ul>
+            <li class="est"><em class="t-e">Equity</em><b>Series B</b><span>growth and corporate investors</span></li>
+          </ul>
+          <div class="ft"><small>Target</small><b>15–25M</b></div>
+        </div>
+      </div>
 
-        <!-- funding rounds -->
-        <g class="round" style="--r:0" data-tip="2027 · Grants (non-dilutive)|ETH Pioneer Fellowship CHF 120k + Venture Kick up to CHF 150k">
-          <line x1="68" x2="68" y1="88" y2="400"/><text class="r-n" x="68" y="34">GRANTS</text><text class="r-a" x="68" y="72">0.27</text></g>
-        <g class="round" style="--r:1" data-tip="2028 · Pre-seed|up to CHF 850k · Kickfund">
-          <line x1="204" x2="204" y1="88" y2="400"/><text class="r-n" x="204" y="34">PRE-SEED</text><text class="r-a" x="204" y="72">0.85</text></g>
-        <g class="round" style="--r:2" data-tip="2029 · Seed|CHF 2–3M · Swiss deep-tech VCs + strategic partner">
-          <line x1="340" x2="340" y1="88" y2="400"/><text class="r-n" x="340" y="34">SEED</text><text class="r-a" x="340" y="72">2–3</text></g>
-        <g class="round" style="--r:3" data-tip="2031 · Series A|CHF 6–10M · European deep-tech and climate VCs + strategics">
-          <line x1="612" x2="612" y1="88" y2="400"/><text class="r-n" x="612" y="34">SERIES A</text><text class="r-a" x="612" y="72">6–10</text></g>
-        <g class="round" style="--r:4" data-tip="2033–34 · Series B|CHF 15–25M · growth and corporate VCs">
-          <line x1="952" x2="952" y1="88" y2="400"/><text class="r-n" x="952" y="34">SERIES B</text><text class="r-a" x="952" y="72">15–25</text></g>
+      <div class="flegend fade-up" style="--delay:2400ms">
+        <span><em class="t-g">Grant</em>no dilution</span>
+        <span><em class="t-l">Loan</em>converts into equity</span>
+        <span><em class="t-e">Equity</em>dilution</span>
+        <span><i class="dash"></i>target, not confirmed</span>
+        <span class="muted">CHF · years are planning assumptions</span>
+      </div>
 
-        <!-- recurring revenue -->
-        <g class="rev" style="--b:0" data-tip="2028 · 1 site|Revenue ~CHF 0.05M · valuation ~CHF 2.5M">
-          <rect class="bar" x="172" y="396" width="64" height="4"/><text class="v" x="204" y="384">0.05</text><text class="val" x="204" y="360">2.5</text></g>
-        <g class="rev" style="--b:1" data-tip="2029 · 5–10 sites|Revenue ~CHF 0.7M · valuation ~CHF 6M">
-          <rect class="bar" x="308" y="391.95" width="64" height="8.05"/><text class="v" x="340" y="380">0.7</text><text class="val" x="340" y="356">6</text></g>
-        <g class="rev" style="--b:2" data-tip="2031 · 20–30 sites|Revenue ~CHF 2.5M · valuation ~CHF 15M">
-          <rect class="bar" x="580" y="371.25" width="64" height="28.75"/><text class="v" x="612" y="359">2.5</text><text class="val" x="612" y="335">15</text></g>
-        <g class="rev" style="--b:3" data-tip="2033 · 80–100 sites|Revenue ~CHF 10M · valuation ~CHF 45M">
-          <rect class="bar" x="852" y="285" width="64" height="115"/><text class="v" x="884" y="273">10</text><text class="val" x="884" y="249">45</text></g>
-        <g class="rev" style="--b:4" data-tip="2036 · 200–300 sites|Revenue CHF 10–20M · exit valuation CHF 60–100M">
-          <rect class="bar range" x="1260" y="170" width="64" height="115"/>
-          <rect class="bar" x="1260" y="285" width="64" height="115"/><text class="v" x="1292" y="158">10–20</text><text class="val" x="1292" y="134">exit 60–100</text></g>
-
-        <line class="f-axis" x1="0" x2="1360" y1="400" y2="400"/>
-        <g class="years">
-          <text x="68" y="430" class="y-on">2027</text><text x="204" y="430" class="y-on">2028</text><text x="340" y="430" class="y-on">2029</text>
-          <text x="476" y="430">2030</text><text x="612" y="430" class="y-on">2031</text><text x="748" y="430">2032</text>
-          <text x="884" y="430" class="y-on">2033</text><text x="1020" y="430">2034</text><text x="1156" y="430">2035</text>
-          <text x="1292" y="430" class="y-on">2036</text>
-        </g>
-        <g class="sites">
-          <text x="204" y="456">1 site</text><text x="340" y="456">5–10 sites</text><text x="612" y="456">20–30 sites</text>
-          <text x="884" y="456">80–100 sites</text><text x="1292" y="456">200–300 sites</text>
-        </g>
-      </svg>
-
-      <aside class="notes">“We start non-dilutive with the ETH Pioneer Fellowship and Venture Kick. Then pre-seed in 2028, seed in 2029 and Series A in 2031. From one site in 2028 to up to 20 million francs recurring revenue in ten years.”</aside>
+      <aside class="notes">“We start without giving away equity: Venture Kick, then the InnoBooster grant of up to 150,000 francs, and the ETH Pioneer Fellowship if we qualify. In 2028 we incorporate: Venture Kick stage three, up to 850,000 from Kickfund, and an Innosuisse project that covers up to 70 percent of our costs. Then a seed round, and from 2030 the EIC Accelerator and a Series A. Those rounds are targets, not promises.”</aside>
     </section>
 
     <!-- Closing (≈6 s) -->
@@ -508,10 +512,16 @@
         <div>
           <h4>Market &amp; funding</h4>
           <ul>
-            <li><b>TAM / SAM / SOM, revenue, sites and valuation:</b> team assumptions, Nov 2026. Multiples of 3–6× revenue, because of hardware, a seasonal niche market and slow sales cycles.</li>
-            <li><b>ETH Pioneer Fellowship:</b> CHF 120k for 12 months (deep-tech track), per the 2026 call.</li>
-            <li><b>Venture Kick:</b> up to CHF 150k in three stages (10k, 40k and 100k).</li>
-            <li><b>Pre-seed to Series B:</b> Kickfund, Swiss and European deep-tech, climate, growth and corporate VCs: team plan.</li>
+            <li><b>Venture Kick:</b> CHF 10k grant, then 40k and 100k convertible loans; Kickfund up to CHF 850k equity after stage 3
+              (<a href="https://www.venturekick.ch/getthekick">venturekick.ch</a>).</li>
+            <li><b>InnoBooster:</b> up to CHF 150k grant after Venture Kick stage 2 (<a href="https://www.grstiftung.ch/en/area-activity/innobooster.html">Gebert Rüf Stiftung</a>).</li>
+            <li><b>ETH Pioneer Fellowship:</b> CHF 120k / 12 months; ETH Master’s or PhD students and researchers, host professor, ETH research
+              (<a href="https://entrepreneurship.ethz.ch/startups-spinoffs/find-offers-programs-space-grants-for-entrepreneurs/pioneer-fellowship.html">ETH</a>).</li>
+            <li><b>Innosuisse start-up projects:</b> up to 70% of project costs (<a href="https://www.innosuisse.admin.ch/en/start-up-innovation-projects">Innosuisse</a>).
+              <b>Eurostars:</b> up to 50% (<a href="https://www.innosuisse.admin.ch/en/eurostars-projects">Innosuisse</a>).</li>
+            <li><b>EIC Accelerator:</b> grant up to EUR 2.5M, equity EUR 1–10M; Swiss start-ups eligible since 2025
+              (<a href="https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en">EIC</a>, <a href="https://www.sbfi.admin.ch/en/horizon-package-2021-2027">SERI</a>).</li>
+            <li><b>Round targets, TAM / SAM / SOM:</b> team estimates, not confirmed. Details on the team page “Funding”.</li>
           </ul>
         </div>
       </div>
@@ -542,6 +552,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=19"></script>
+<script src="assets/deck.js?v=21"></script>
 </body>
 </html>
