@@ -7,7 +7,9 @@
   const notesHead = document.getElementById('notesHead');
   const notesText = document.getElementById('notesText');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = -1;
+  let cur = -1, curPhase = null, w0 = null, wRaf = 0;
+  const phaseDots = [...document.querySelectorAll('#phase i')];
+  const phaseName = document.getElementById('phaseName');
 
   /* ---------- fit the 1600×900 stage into the window ---------- */
   const fit = () => {
@@ -36,7 +38,8 @@
   const countUp = (el, delay) => {
     const to = parseFloat(el.dataset.count);
     const suffix = el.dataset.suffix || '';
-    if (reduce) { el.textContent = to + suffix; return; }
+    const fmt = v => (v >= 1000 ? v.toLocaleString('de-CH').replace(/[’']/g, '\u2009') : String(v)) + suffix;
+    if (reduce) { el.textContent = fmt(to); return; }
     el.textContent = '0' + suffix;
     const dur = 1300;
     let t0 = null;
@@ -44,7 +47,7 @@
       if (t0 === null) t0 = t + delay;
       const p = Math.min(1, Math.max(0, (t - t0) / dur));
       const e = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(to * e) + suffix;
+      el.textContent = fmt(Math.round(to * e));
       if (p < 1) el._raf = requestAnimationFrame(step);
     };
     cancelAnimationFrame(el._raf);
@@ -77,6 +80,11 @@
     notesHead.textContent = 'Slide ' + (i + 1) + ' · ' + sl.dataset.title + (secs ? ' · say in ≈' + secs + ' s' : '');
     notesText.textContent = (sl.querySelector('.notes') || {}).textContent || '';
     snow.toggle(sl.classList.contains('s-title'));
+    const ph = sl.dataset.phase || '0';
+    phaseDots.forEach((d, k) => d.classList.toggle('on', String(k + 1) === ph));
+    phaseName.textContent = ph === '0' ? sl.dataset.phaseName : 'Phase ' + ph + ' · ' + sl.dataset.phaseName;
+    if (curPhase !== null && ph !== curPhase && w0 !== null) w0 = performance.now();
+    curPhase = ph;
     hideTip();
   };
   const next = () => { startWatch(); go(cur + 1); };
@@ -126,7 +134,6 @@
 
   /* ---------- 45-second stopwatch ---------- */
   const watch = document.getElementById('watch');
-  let w0 = null, wRaf = 0;
   const tickWatch = () => {
     const s = (performance.now() - w0) / 1000;
     watch.textContent = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');

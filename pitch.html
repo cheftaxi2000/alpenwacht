@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ALPENWACHT · Pitch · Phase 1: the problem</title>
-  <meta name="description" content="Jury pitch, phase 1 of 4: the problem ALPENWACHT solves.">
+  <title>ALPENWACHT · Pitch</title>
+  <meta name="description" content="Jury pitch slides: phase 1 (the problem) and phase 3 (business).">
   <link rel="stylesheet" href="assets/deck.css">
 </head>
 <body>
@@ -20,7 +20,7 @@
   <div class="stage" id="stage">
 
     <!-- ============ 1 · Hook: the human cost (≈10 s) ============ -->
-    <section class="slide s-title" data-title="Every winter" data-secs="10">
+    <section class="slide s-title" data-title="Every winter" data-secs="10" data-phase="1" data-phase-name="The problem">
       <canvas class="snow" aria-hidden="true"></canvas>
       <svg class="mtn" viewBox="0 0 1600 420" preserveAspectRatio="none" aria-hidden="true">
         <path class="far" d="M0 250 L140 170 L250 215 L390 110 L520 190 L640 150 L790 60 L930 170 L1050 120 L1190 190 L1330 95 L1480 175 L1600 140 V420 H0Z"/>
@@ -42,7 +42,7 @@
       </div>
 
       <div class="phasebar a" style="--d:5" aria-label="Pitch phase 1 of 4">
-        <span class="on">1 · The problem</span><span>Phase 2</span><span>Phase 3</span><span>Phase 4</span>
+        <span class="on">1 · The problem</span><span>Phase 2</span><span>3 · Business</span><span>Phase 4</span>
       </div>
 
       <p class="src">SLF via SRF / Südostschweiz: 20-year average of 21 avalanche deaths per year; 23 deaths since October in winter 2023/24.</p>
@@ -50,7 +50,7 @@
     </section>
 
     <!-- ============ 2 · How much it hurts: the clock (≈12 s) ============ -->
-    <section class="slide s-clock" data-title="The clock" data-secs="12">
+    <section class="slide s-clock" data-title="The clock" data-secs="12" data-phase="1" data-phase-name="The problem">
       <p class="eyebrow a" style="--d:0"><b>How much it hurts</b> · survival of completely buried people</p>
       <h2 class="a" style="--d:1">Under the snow, a clock starts. <em>Minute 18</em> is the cliff.</h2>
 
@@ -127,7 +127,7 @@
     </section>
 
     <!-- ============ 3 · Is it real: rescue is too slow (≈11 s) ============ -->
-    <section class="slide s-real" data-title="Too slow" data-secs="11">
+    <section class="slide s-real" data-title="Too slow" data-secs="11" data-phase="1" data-phase-name="The problem">
       <p class="eyebrow a" style="--d:0"><b>Is it real?</b> · 946 complete burials in Switzerland, 1980–2005</p>
       <h2 class="a" style="--d:1">Today’s rescue is too slow: the median burial lasts <em>35 minutes.</em></h2>
 
@@ -189,9 +189,138 @@
       <aside class="notes">“And today’s rescue is too slow. The median burial in Switzerland lasts 35 minutes. Almost half waited longer, and only 16 percent of them survived.”</aside>
     </section>
 
+    <!-- ============ Phase 3 · 1 · Roadmap and cost per step (≈24 s) ============ -->
+    <section class="slide s-road" data-title="The plan" data-secs="24" data-phase="3" data-phase-name="Business">
+      <p class="eyebrow a" style="--d:0"><b>Phase 3 · Business</b> · our plan in three steps</p>
+      <h2 class="a" style="--d:1">From prototype to every ski area. <em>≈ 73 000 CHF</em> to a running station.</h2>
+
+      <div class="road">
+        <div class="track" aria-hidden="true"><i></i></div>
+
+        <article class="step a" style="--d:3">
+          <div class="node"><span>1</span><b>Month 0–3</b></div>
+          <h3>Prototype</h3>
+          <p>Prove that a drone finds an avalanche beacon (LVS) in the snow. Kit drone, our own search software.</p>
+          <div class="cost"><span data-count="3000">3 000</span><small>CHF · one-off</small></div>
+          <div class="costbar" role="img" aria-label="About 3 000 CHF: 2 246 hardware, 500 batteries and spare parts">
+            <i class="hw" style="--w:3.21%" data-tip="Hardware · 2 246 CHF|Kit drone, 2 LVS, Raspberry Pi, carbon boom, radio receiver"></i>
+            <i class="st" style="--w:0.71%" data-tip="Testing · 500 CHF|Batteries and spare propellers"></i>
+          </div>
+        </article>
+
+        <article class="step a" style="--d:5">
+          <div class="node"><span>2</span><b>Winter 1</b></div>
+          <h3>Pilot station</h3>
+          <p>One real station in one ski area for a full season with the ski patrol. We measure real rescue times.</p>
+          <div class="cost"><span data-count="70000">70 000</span><small>CHF · one-off</small></div>
+          <div class="costbar" role="img" aria-label="About 70 000 CHF: 44 000 hardware, 17 546 permit and software, 7 000 installation, training and insurance">
+            <i class="hw" style="--w:62.86%" data-tip="Hardware · 44 000 CHF|2 × DJI Matrice 400 (30 000), 2 × LVS module (5 000), 2 × marker (1 000), heated launch box (8 000)"></i>
+            <i class="pm" style="--w:25.07%" data-tip="Permit and software · 17 546 CHF|BAZL permit to fly beyond sight (10 000), DJI FlightHub 2 (7 546)"></i>
+            <i class="st" style="--w:10%" data-tip="Setup · 7 000 CHF|Installation, training of the ski patrol, liability insurance"></i>
+          </div>
+        </article>
+
+        <article class="step a" style="--d:7">
+          <div class="node"><span>3</span><b>Winter 2 →</b></div>
+          <h3>Roll-out</h3>
+          <p>More and more ski areas. Each one needs 1 to 4 stations, which we rent out.</p>
+          <div class="cost"><span data-count="58000">58 000</span><small>CHF · per station</small></div>
+          <div class="costbar" role="img" aria-label="58 000 CHF per station: 44 000 hardware, 10 000 permit, 4 000 installation">
+            <i class="hw" style="--w:62.86%" data-tip="Hardware · 44 000 CHF|2 drones, 2 LVS modules, 2 markers, heated box with 4G"></i>
+            <i class="pm" style="--w:14.29%" data-tip="Permit · 10 000 CHF|BAZL permit (SORA) per station"></i>
+            <i class="st" style="--w:5.71%" data-tip="Installation · 4 000 CHF|Set-up at the top station"></i>
+          </div>
+          <div class="stations" aria-hidden="true">
+            <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><span>…</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="legend a" style="--d:9">
+        <span><i class="hw"></i>Hardware</span>
+        <span><i class="pm"></i>Permit &amp; software</span>
+        <span><i class="st"></i>Setup &amp; testing</span>
+        <span class="muted">All three bars on the same scale (0–70 000 CHF)</span>
+      </div>
+
+      <p class="src">Team cost estimate, Nov 2026. Matrice 400 price is an assumption (15 000 CHF incl. batteries, dealer quote pending); 1 € = 0.94 CHF.</p>
+      <aside class="notes">“Our plan has three steps. First, a prototype: about 3,000 francs and three months, to prove a drone can find an avalanche beacon. Second, one pilot station in a real ski area: about 70,000 francs for a full winter with the ski patrol. Third, we roll out to more and more ski areas, at 58,000 francs per station.”</aside>
+    </section>
+
+    <!-- ============ Phase 3 · 2 · Unit economics (≈18 s) ============ -->
+    <section class="slide s-money" data-title="Pays for itself" data-secs="18" data-phase="3" data-phase-name="Business">
+      <p class="eyebrow a" style="--d:0"><b>Phase 3 · Business</b> · one station, per year</p>
+      <h2 class="a" style="--d:1">Every station pays for itself in <em>under 2½ years.</em></h2>
+
+      <div class="row money">
+        <div class="econ">
+          <svg class="chart" viewBox="0 0 760 270" role="img"
+               aria-label="Per station and year: the ski area pays 45 000 CHF. Our cost is 34 046 CHF: 14 500 depreciation, 12 000 operations, 7 546 software. Margin about 11 000 CHF or 24 percent.">
+            <text class="lbl" x="0" y="76">Ski area pays</text>
+            <g tabindex="0" data-tip="Price per station|45 000 CHF per year, all included">
+              <rect class="bar-x hl" x="170" y="40" width="580" height="56" rx="6" fill="var(--brand)" style="--d:3"/>
+              <text class="fade" x="190" y="77" style="--d:5; fill:#0a1120; font-weight:800; font-size:26px">45 000 CHF</text>
+            </g>
+
+            <text class="lbl" x="0" y="176">Our cost</text>
+            <g tabindex="0" data-tip="Depreciation · 14 500 CHF|58 000 CHF over 4 years">
+              <rect class="bar-x hl" x="170" y="140" width="186.9" height="56" rx="6" fill="var(--c-hw)" style="--d:5"/>
+            </g>
+            <g tabindex="0" data-tip="Operations · 12 000 CHF|Maintenance, software, training, support">
+              <rect class="bar-x hl" x="358.9" y="140" width="154.7" height="56" rx="6" fill="var(--c-st)" style="--d:6"/>
+            </g>
+            <g tabindex="0" data-tip="DJI FlightHub 2 · 7 546 CHF|2 × 3 773 CHF">
+              <rect class="bar-x hl" x="515.6" y="140" width="97.3" height="56" rx="6" fill="var(--c-pm)" style="--d:7"/>
+            </g>
+            <g class="fade" style="--d:8">
+              <text class="note" x="172" y="226">Depreciation 14 500</text>
+              <text class="note" x="361" y="226">Operations 12 000</text>
+              <text class="note" x="518" y="256">Software 7 546</text>
+              <line x1="518" x2="518" y1="200" y2="238" stroke="var(--line-2)"/>
+            </g>
+
+            <g class="fade" style="--d:10">
+              <rect x="614.9" y="140" width="135.1" height="56" rx="6" fill="var(--brand-dim)" stroke="var(--brand)" stroke-width="2" stroke-dasharray="5 5"/>
+              <text x="682" y="176" text-anchor="middle" style="fill:var(--brand); font-weight:800; font-size:22px">+11 000</text>
+              <text x="682" y="226" text-anchor="middle" style="fill:var(--brand); font-weight:700; font-size:17px">margin</text>
+            </g>
+          </svg>
+
+          <div class="kpis">
+            <div class="kpi a" style="--d:9"><b><span data-count="24" data-suffix="%">24%</span></b><span>margin per station</span></div>
+            <div class="kpi a" style="--d:10"><b>≈ 2.3<small> yrs</small></b><span>payback on 58 000 CHF</span></div>
+            <div class="kpi a" style="--d:11"><b>≈ 1%</b><span>of a medium ski area’s lift revenue</span></div>
+          </div>
+        </div>
+
+        <div class="tiers">
+          <h3 class="a" style="--d:3">What a ski area pays per year</h3>
+          <div class="tier a" style="--d:4">
+            <div class="pins"><i></i></div>
+            <div class="what"><b>Small</b><span>up to 28 km² freeride · 1 station</span></div>
+            <strong>45 000</strong>
+          </div>
+          <div class="tier a" style="--d:5">
+            <div class="pins"><i></i><i></i></div>
+            <div class="what"><b>Medium</b><span>≈ 50 km² · 2 stations</span></div>
+            <strong>90 000</strong>
+          </div>
+          <div class="tier a" style="--d:6">
+            <div class="pins"><i></i><i></i><i></i><i></i></div>
+            <div class="what"><b>Large</b><span>≈ 100 km² · 4 stations</span></div>
+            <strong>180 000</strong>
+          </div>
+          <p class="free a" style="--d:8">CHF per year, all included. Buried people pay nothing, so nobody waits to raise the alarm.</p>
+        </div>
+      </div>
+
+      <p class="src">Team calculation. One station covers ≈ 28.5 km² (10 m/s, 6 min flight, terrain factor 0.7). Lift revenue: 801 Mio CHF from 1 774 installations in one winter (Beobachter). Payback = 58 000 ÷ (45 000 − 19 546 running cost per year).</p>
+      <aside class="notes">“Ski areas rent a station for 45,000 francs a year, all included. For a medium area that’s about one percent of its lift revenue. It costs us 34,000: a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
+    </section>
+
     <!-- ============ Backup · sources (not presented) ============ -->
-    <section class="slide s-sources" data-title="Sources" data-secs="0">
-      <p class="eyebrow a" style="--d:0"><b>Backup</b> · not part of the 45 seconds</p>
+    <section class="slide s-sources" data-title="Sources" data-secs="0" data-phase="0" data-phase-name="Backup">
+      <p class="eyebrow a" style="--d:0"><b>Backup</b> · not presented</p>
       <h2 class="a" style="--d:1">Sources</h2>
       <ul class="sources a" style="--d:2">
         <li><b>Avalanche deaths, 20-year average 21/year; 23 in 2023/24.</b> SLF, reported by
@@ -204,13 +333,17 @@
           <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">PMC12506530</a></li>
         <li><b>Victims are almost always recreationists</b> on tour or off-piste. SLF analysis of avalanche victims since 1936
           (<a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>).</li>
+        <li><b>Phase 3 costs, price 45 000 CHF/year, margin, area per station:</b> team calculation (Nov 2026). Matrice 400 price,
+          flight speed, freeride area and number of lifts per ski area are assumptions.</li>
+        <li><b>Lift revenue:</b> 1 774 Swiss transport installations earned 801 Mio CHF in one winter (Beobachter), ≈ 451 500 CHF each.
+          Medium ski area: 90 000 ÷ (20 × 451 500) ≈ 1%.</li>
       </ul>
       <aside class="notes">Backup only. Show it if the jury asks where the numbers come from.</aside>
     </section>
 
     <div class="chrome" aria-hidden="true">
-      <span class="phase"><i class="on"></i><i></i><i></i><i></i>&nbsp;Phase 1 · The problem</span>
-      <span class="count" id="count">1 / 4</span>
+      <span class="phase" id="phase"><i></i><i></i><i></i><i></i>&nbsp;<span id="phaseName">Phase 1 · The problem</span></span>
+      <span class="count" id="count">1 / 6</span>
     </div>
     <div class="progress" id="progress"></div>
   </div>
@@ -227,7 +360,7 @@
 <div class="notes-panel" id="notesPanel" aria-live="polite">
   <b id="notesHead">Slide 1 · say in ≈10 s</b>
   <div id="notesText"></div>
-  <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>(starts on the first click, R resets it)</small></div>
+  <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>(restarts at each new phase · R resets it)</small></div>
 </div>
 
 <script src="assets/deck.js"></script>

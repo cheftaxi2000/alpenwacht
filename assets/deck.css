@@ -14,6 +14,9 @@
   --data-dim: rgba(125, 180, 255, 0.13);
   --brand: #ff7a3d;         /* ALPENWACHT / drone */
   --brand-dim: rgba(255, 122, 61, 0.14);
+  --c-hw: #3987e5;          /* cost: hardware */
+  --c-pm: #c98500;          /* cost: permit & software */
+  --c-st: #199e70;          /* cost: setup & operations */
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
@@ -202,6 +205,69 @@ svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
 .legend i.sv { background: var(--data); }
 .legend i.dd { background: var(--data-dim); border: 1.5px solid rgba(125, 180, 255, .45); }
 
+/* ---------- phase 3 · roadmap ---------- */
+.s-road h2, .s-money h2 { font-size: 56px; }
+.road { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 64px; }
+.track { position: absolute; left: 40px; right: 40px; top: -1.5px; height: 3px; background: var(--line-2); z-index: 1; }
+.track i { display: block; height: 100%; background: linear-gradient(90deg, var(--brand), #ffc2a3); transform-origin: left; transform: scaleX(0); }
+.slide.is-active .track i { transform: none; transition: transform 1.8s var(--ease) .5s; }
+.slide:not(.is-active) .track i { transition: none; }
+.step {
+  position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+  padding: 0 30px 32px; display: flex; flex-direction: column; gap: 14px;
+}
+.step:last-child { background: linear-gradient(180deg, rgba(255, 122, 61, .09), var(--surface) 55%); border-color: rgba(255, 122, 61, .35); }
+.node { display: flex; align-items: center; gap: 14px; margin-top: -23px; position: relative; z-index: 2; }
+.node span {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--brand); color: #0a1120; font-weight: 850; font-size: 21px;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 6px var(--bg-2);
+}
+.node b { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: var(--bg-2); padding: 3px 10px; border-radius: 6px; }
+.step h3 { font-size: 36px; margin-top: 8px; }
+.step p { margin: 0; font-size: 21px; line-height: 1.45; color: var(--ink-2); min-height: 92px; }
+.cost { display: flex; align-items: baseline; gap: 12px; margin-top: 6px; }
+.cost span { white-space: nowrap; font-size: 72px; font-weight: 820; letter-spacing: -0.045em; line-height: 1; }
+.cost small { white-space: nowrap; font-size: 17px; color: var(--muted); font-weight: 650; }
+.costbar { display: flex; gap: 2px; height: 18px; border-radius: 5px; background: rgba(220, 232, 255, .06); }
+.costbar i { width: var(--w); min-width: 4px; height: 100%; border-radius: 4px; transform-origin: left; transform: scaleX(0); }
+.slide.is-active .costbar i { transform: none; transition: transform 1s var(--ease) calc(var(--d, 0) * 110ms + 700ms); }
+.slide:not(.is-active) .costbar i { transition: none; }
+.costbar i:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
+.hw { background: var(--c-hw); } .pm { background: var(--c-pm); } .st { background: var(--c-st); }
+.stations { display: flex; align-items: center; gap: 7px; margin-top: 8px; }
+.stations i { width: 18px; height: 18px; border-radius: 4px; background: var(--brand); opacity: 0; transform: scale(.4); }
+.slide.is-active .stations i { opacity: calc(1 - var(--i) * .075); transform: none; transition: opacity .4s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i) * 90ms + 1600ms); }
+.slide:not(.is-active) .stations i { transition: none; }
+.stations span { color: var(--brand); font-weight: 800; font-size: 20px; margin-left: 2px; }
+.s-road .legend { margin-top: 30px; }
+.legend i.hw, .legend i.pm, .legend i.st { border-radius: 4px; }
+.legend .muted { color: var(--muted); }
+
+/* ---------- phase 3 · unit economics ---------- */
+.money { margin-top: 40px; gap: 64px; align-items: flex-start; }
+.econ { width: 820px; flex: none; }
+.bar-x { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; }
+.slide.is-active .bar-x { transform: none; transition: transform 1s var(--ease) calc(var(--d, 0) * 110ms + 300ms); }
+.slide:not(.is-active) .bar-x { transition: none; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+.kpi { border-top: 3px solid var(--line-2); padding-top: 14px; }
+.kpi:first-child { border-color: var(--brand); }
+.kpi b { display: block; font-size: 58px; font-weight: 820; letter-spacing: -0.045em; line-height: 1; }
+.kpi b small { font-size: 24px; color: var(--muted); letter-spacing: 0; font-weight: 700; }
+.kpi > span { display: block; margin-top: 8px; font-size: 18px; color: var(--ink-2); line-height: 1.35; }
+.tiers { flex: 1; }
+.tiers h3 { font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 800; margin: 6px 0 16px; }
+.tier {
+  display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 16px; margin-bottom: 12px;
+  padding: 18px 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+}
+.pins { display: flex; gap: 6px; }
+.pins i { width: 18px; height: 18px; border-radius: 4px; background: var(--brand); }
+.what b { display: block; font-size: 24px; }
+.what span { display: block; font-size: 16px; color: var(--ink-2); margin-top: 2px; }
+.tier strong { font-size: 38px; font-weight: 820; letter-spacing: -0.035em; }
+.free { margin: 16px 0 0; font-size: 18px; line-height: 1.45; color: var(--ink-2); }
+
 /* ---------- backup · sources ---------- */
 .sources { margin: 40px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 70px; }
 .sources li { break-inside: avoid; margin: 0 0 22px; font-size: 19px; line-height: 1.45; color: var(--ink-2); }
@@ -210,7 +276,8 @@ svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
 .sources a:hover { text-decoration: underline; }
 
 @media (prefers-reduced-motion: reduce) {
-  .slide, .a, .draw, .fade, .bar, .people svg, .progress { transition: none !important; }
+  .slide, .a, .draw, .fade, .bar, .bar-x, .people svg, .progress, .track i, .costbar i, .stations i { transition: none !important; }
+  .bar-x, .track i, .costbar i, .stations i { transform: none !important; opacity: 1 !important; }
   .a, .fade { opacity: 1 !important; transform: none !important; }
   .draw { stroke-dashoffset: 0 !important; }
   .bar { transform: none !important; }

@@ -14,9 +14,10 @@ Shared styles are in `assets/style.css`. The chart tooltips and the slope illust
 ## Pitch slides
 
 `pitch.html` is the jury deck (styles in `assets/deck.css`, logic in `assets/deck.js`). The whole pitch is
-3 minutes, in 4 phases of about 45 seconds each. Phase 1 (the problem) has 3 slides plus a backup slide with sources.
+3 minutes, in 4 phases of about 45 seconds each. Phase 1 (the problem) has 3 slides, Phase 3 (business) has 2, and a backup slide lists the sources.
+Phases 2 and 4 go between them later; every slide has `data-phase` so the phase bar and the 45 s stopwatch follow along.
 
-- → / Space / clicker: next slide · ←: back · F: fullscreen · N: speaker notes with a 45 s stopwatch · R: reset it
+- → / Space / clicker: next slide · ←: back · F: fullscreen · N: speaker notes with a 45 s stopwatch per phase · R: reset it
 - `pitch.html#3` opens slide 3 directly.
 
 ## Publish on GitHub Pages
