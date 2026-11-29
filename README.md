@@ -6,9 +6,18 @@ A plain static site (HTML + CSS + a little JS, no build step) for sharing inform
 | --- | --- |
 | Home | `index.html` |
 | Reason to develop | `reason-to-develop.html` |
+| Pitch (slides) | `pitch.html` |
 
 Shared styles are in `assets/style.css`. The chart tooltips and the slope illustration on
 "Reason to develop" are in `assets/reason.js`.
+
+## Pitch slides
+
+`pitch.html` is the jury deck (styles in `assets/deck.css`, logic in `assets/deck.js`). The whole pitch is
+3 minutes, in 4 phases of about 45 seconds each. Phase 1 (the problem) has 4 slides plus a backup slide with sources.
+
+- → / Space / clicker: next slide · ←: back · F: fullscreen · N: speaker notes with a 45 s stopwatch · R: reset it
+- `pitch.html#3` opens slide 3 directly.
 
 ## Publish on GitHub Pages
 
