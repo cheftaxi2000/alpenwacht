@@ -119,7 +119,7 @@
         sl.classList.remove('clock-done', 'past18', 'past35');
         render(0);
         if (reduce) { finish(); return; }
-        const dur = 3800;
+        const dur = 5400;
         timer = setTimeout(() => {
           let t0 = null;
           const step = t => {
@@ -149,7 +149,7 @@
     return {
       start() {
         stop();
-        sl.classList.remove('flying', 'locked', 'marked');
+        sl.classList.remove('flying', 'searching', 'locked', 'marked', 'hover');
         setStep(0);
         if (reduce) {
           drone.setAttribute('transform', 'translate(1072 118)');
@@ -157,9 +157,11 @@
         }
         const t0 = 900;
         later(t0, () => { setStep(1); sl.classList.add('flying'); try { fly.beginElement(); } catch (e) { drone.setAttribute('transform', 'translate(1072 118)'); } });
-        later(t0 + 1100, () => setStep(2));
-        later(t0 + 3300, () => sl.classList.add('locked'));
-        later(t0 + 4200, () => { setStep(3); sl.classList.add('marked'); });
+        later(t0 + 1300, () => setStep(2));
+        later(t0 + 3300, () => sl.classList.add('searching'));
+        later(t0 + 4600, () => sl.classList.add('locked'));
+        later(t0 + 5000, () => { sl.classList.remove('searching'); sl.classList.add('hover'); });
+        later(t0 + 5300, () => { setStep(3); sl.classList.add('marked'); });
       },
       stop
     };

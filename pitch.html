@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=17">
+  <link rel="stylesheet" href="assets/deck.css?v=18">
 </head>
 <body>
 
@@ -87,7 +87,7 @@
           <circle id="clockDot" class="dot" cx="40" cy="30" r="12"/>
 
           <g class="drop">
-            <text x="600" y="128" class="drop-big">−57 points</text>
+            <text x="600" y="128" class="drop-big">−57%</text>
             <text x="600" y="162" class="drop-small">in 17 minutes</text>
           </g>
         </svg>
@@ -153,10 +153,25 @@
       <h2 class="reveal">We find the signal. Rescuers <span class="hl">dig.</span></h2>
 
       <svg class="mission" viewBox="0 0 1360 236" role="img"
-           aria-label="A drone takes off from a station on the mountain, flies to the avalanche, follows the buried person's beacon signal and drops a marker on the spot.">
+           aria-label="A drone takes off from a station on the mountain, flies to the avalanche, scans for the buried person's beacon signal and drops a marker on the spot.">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#e2231a" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#e2231a" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path class="peaks" d="M0 116 L70 66 L130 94 L220 26 L310 88 L390 50 L470 104 L570 36 L670 98 L770 56 L870 118 L970 64 L1070 126 L1170 76 L1270 136 L1360 96 V236 H0Z"/>
         <path class="terrain" d="M0 116 L150 116 L470 196 L1360 214 V236 H0Z"/>
         <path class="terrain-line" d="M0 116 L150 116 L470 196 L1360 214"/>
         <path class="debris" d="M872 206 C950 168 1150 164 1258 213 Z"/>
+        <g class="chunks">
+          <rect x="924" y="193" width="15" height="9" rx="2" transform="rotate(-14 931 197)"/>
+          <rect x="968" y="184" width="11" height="8" rx="2" transform="rotate(10 973 188)"/>
+          <rect x="1006" y="180" width="17" height="10" rx="2" transform="rotate(-6 1014 185)"/>
+          <rect x="1110" y="182" width="13" height="9" rx="2" transform="rotate(16 1116 186)"/>
+          <rect x="1150" y="188" width="16" height="9" rx="2" transform="rotate(-10 1158 192)"/>
+          <rect x="1196" y="198" width="11" height="7" rx="2" transform="rotate(8 1201 201)"/>
+        </g>
         <rect class="victim" x="1046" y="194" width="44" height="11" rx="5"/>
         <g class="beacon">
           <circle class="ring r1" cx="1072" cy="199" r="6"/>
@@ -165,23 +180,35 @@
           <circle class="core" cx="1072" cy="199" r="5"/>
         </g>
         <rect class="station" x="48" y="86" width="64" height="30"/>
+        <line class="antenna" x1="100" y1="86" x2="100" y2="68"/>
+        <circle class="st-led" cx="100" cy="66" r="4"/>
         <text class="m-lbl" x="48" y="146">STATION</text>
         <text class="m-lbl m-lbl-r" x="1258" y="232" text-anchor="end">AVALANCHE</text>
 
         <path class="flight" d="M80 76 C 320 6 640 16 860 56 L 930 92 L 990 66 L 1040 106 L 1076 90 L 1072 118"/>
-        <line class="lock" x1="1072" y1="128" x2="1072" y2="190"/>
+        <line class="lock" x1="1072" y1="132" x2="1072" y2="190"/>
         <g class="marker">
-          <circle class="flash" cx="1072" cy="188" r="10"/>
-          <rect x="1065" y="181" width="14" height="14" transform="rotate(45 1072 188)"/>
-          <text x="1100" y="150">DIG HERE</text>
+          <circle class="flash" cx="1072" cy="190" r="10"/>
+          <circle class="flash f2" cx="1072" cy="190" r="10"/>
+          <g class="marker-drop"><rect x="1065" y="183" width="14" height="14" transform="rotate(45 1072 190)"/></g>
+          <text x="1104" y="150">DIG HERE</text>
         </g>
         <g id="wdDrone" transform="translate(80 76)">
-          <line x1="-28" y1="-9" x2="28" y2="-9" class="d-arm"/>
-          <ellipse cx="-28" cy="-12" rx="14" ry="3" class="d-rotor"/>
-          <ellipse cx="28" cy="-12" rx="14" ry="3" class="d-rotor"/>
-          <rect x="-17" y="-8" width="34" height="13" rx="4" class="d-body"/>
-          <circle cx="0" cy="9" r="4" class="d-eye"/>
-          <animateMotion id="wdFly" dur="4.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".35 0 .25 1"
+          <path class="d-beam" d="M-7 10 L7 10 L44 80 L-44 80 Z"/>
+          <g class="d-bob">
+            <g class="d-tilt">
+              <line class="d-arm" x1="-33" y1="-8" x2="33" y2="-8"/>
+              <rect class="d-mast" x="-31" y="-15" width="2.5" height="7"/>
+              <rect class="d-mast" x="28.5" y="-15" width="2.5" height="7"/>
+              <ellipse class="d-rotor" cx="-30" cy="-16" rx="17" ry="2.6"/>
+              <ellipse class="d-rotor rb" cx="30" cy="-16" rx="17" ry="2.6"/>
+              <path class="d-body" d="M-21 -6 Q0 -15 21 -6 L16 6 Q0 11 -16 6 Z"/>
+              <line class="d-leg" x1="-10" y1="6" x2="-15" y2="15"/>
+              <line class="d-leg" x1="10" y1="6" x2="15" y2="15"/>
+              <circle class="d-eye" cx="0" cy="1" r="3.5"/>
+            </g>
+          </g>
+          <animateMotion id="wdFly" dur="5s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".35 0 .25 1"
                          path="M0 0 C 240 -70 560 -60 780 -20 L 850 16 L 910 -10 L 960 30 L 996 14 L 992 42"/>
         </g>
       </svg>
@@ -192,14 +219,12 @@
         <div class="ms" data-ms="3"><b>03</b><h3>Mark</h3><p>Flash and siren show where to dig, about 6.5 minutes sooner.</p></div>
       </div>
 
-      <div class="buyers">
-        <div class="fade-up" style="--delay:5000ms"><span>Who buys</span><p><b>Alpine Rescue Switzerland.</b> Rega + SAC, 84 stations, 3,400 rescuers.</p></div>
-        <div class="fade-up" style="--delay:5150ms"><span>Why us</span><p>Its drone strategy (Oct 2025): stations buy support from specialists, <b>not drones.</b></p></div>
-        <div class="fade-up" style="--delay:5300ms"><span>How we earn</span><p><b>Readiness fee</b> per region + <b>fee per mission</b>, paid by cantons. Ski resorts <b>buy drone sets.</b></p></div>
-        <div class="fade-up" style="--delay:5450ms"><span>Where next</span><p>Rescue drills first, measuring time to first signal. Then <b>ICAR: 41 countries.</b></p></div>
+      <div class="duty">
+        <div class="fade-up" style="--delay:6300ms"><span>Legal duty</span><p>Ski resorts must by law run a <b>rescue service</b>, avalanches included.</p></div>
+        <div class="fade-up" style="--delay:6500ms"><span>Reputation</span><p>A resort known for <b>fast avalanche rescue</b> wins the trust of its guests.</p></div>
       </div>
 
-      <aside class="notes">“Our drone waits on the mountain. On an alarm it flies to the avalanche, follows the buried person’s beacon and marks the spot, so rescuers dig minutes sooner. Who buys? Alpine Rescue Switzerland, the Rega and SAC foundation with 84 stations and 3,400 rescuers. Its October 2025 drone strategy says stations won’t own drones, they buy support from specialists. That’s us. The cantons fund this through service agreements, and ski resorts buy our drone sets. We charge an annual readiness fee per region plus a fee per mission. We start at rescue drills, measuring time to first signal, and then expand through ICAR’s 41 countries.”</aside>
+      <aside class="notes">“Our drone waits on the mountain. On an alarm it takes off by itself, flies to the avalanche, follows the buried person’s beacon and drops a marker, so rescuers dig about six and a half minutes sooner. Ski resorts must by law run a rescue service, and a resort known for fast avalanche rescue wins the trust of its guests.”</aside>
     </section>
 
     <!-- ===================== PART 3 · BUSINESS ===================== -->
@@ -473,12 +498,7 @@
         <div>
           <h4>Solution &amp; business</h4>
           <ul>
-            <li><b>Alpine Rescue Switzerland: 84 stations, 3,400 rescuers:</b>
-              <a href="https://www.api.news.apps.be.ch/api/news/e8a1f133-000e-4ce3-a73c-f1e3199b5114/content/992debf8-e435-4caf-ba55-778fc5e92138/assets/preview/3b1a1242-f4b7-4022-82a1-cedc3f5a038a/2502_Factsheet_ARS.pdf">ARS factsheet, Feb 2025</a>.</li>
-            <li><b>Drone strategy:</b> ARS “Drone Approach”, ICAR, 9 Oct 2025
-              (<a href="https://www.alpine-rescue.org/system/production/article/documents/file/005/313/b30cb1766a1d0773bc801b7c2d3774d39ab1324b8044c6387e3e78e61d86d339/20251009-1330-ARS-Drone-Approach.pdf">PDF</a>).</li>
-            <li><b>ICAR: 141 member organisations in 41 countries</b> (Aug 2025):
-              <a href="https://www.alpine-rescue.org/articles/1878--icar-international-mountain-rescue-day">alpine-rescue.org</a>.</li>
+            <li><b>Legal duty:</b> Swiss ski resorts owe a duty of care on their slopes and must organise a rescue service (cableway law, SKUS guidelines): team research.</li>
             <li><b>6.5 min sooner:</b> rescuers on site from minute 15, beacon search ≈ 4 min and probing ≈ 3.5 min today, 1 min of probing with a marker (team estimate, LVS test 2022).</li>
             <li><b>Phase costs (prototype 3 000, pilot station 70 000):</b> team calculation, Nov 2026. Matrice 400 price is an assumption (dealer quote pending).</li>
             <li><b>Pricing:</b> first set CHF 70k, each additional set CHF 40k: team pricing, Nov 2026.</li>
@@ -521,6 +541,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=17"></script>
+<script src="assets/deck.js?v=18"></script>
 </body>
 </html>

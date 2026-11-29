@@ -300,17 +300,18 @@ body.show-notes .notes-panel { display: block; }
 @keyframes ping { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(7); opacity: 0; } }
 .station { fill: var(--ink); }
 .m-lbl { fill: var(--ink-3); font-size: 13px; font-weight: 800; letter-spacing: .2em; }
-.flight { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .35; }
-.s-what.flying .flight { stroke-dashoffset: 0; transition: stroke-dashoffset 4.2s cubic-bezier(.35, 0, .25, 1); }
+.flight { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .4; }
+.s-what.flying .flight { stroke-dashoffset: 0; transition: stroke-dashoffset 5s cubic-bezier(.35, 0, .25, 1); }
 .lock { stroke: var(--red); stroke-width: 2.5; stroke-dasharray: 5 6; opacity: 0; }
 .s-what.locked .lock { opacity: 1; animation: signal .6s linear infinite; transition: opacity .3s; }
 @keyframes signal { to { stroke-dashoffset: -11; } }
 .marker { opacity: 0; }
 .marker rect { fill: var(--red); }
 .marker text { fill: var(--red); font-size: 22px; font-weight: 800; letter-spacing: .08em; }
-.marker .flash { fill: none; stroke: var(--red); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
+.marker .flash { fill: none; stroke: var(--red); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; opacity: 0; }
 .s-what.marked .marker { opacity: 1; transition: opacity .3s; }
-.s-what.marked .marker .flash { animation: ping 1.2s ease-out infinite; }
+.s-what.marked .marker .flash { animation: ping 1.4s ease-out .45s infinite; }
+.s-what.marked .marker .f2 { animation-delay: 1.15s; }
 #wdDrone { opacity: 0; }
 .s-what.flying #wdDrone { opacity: 1; }
 .d-body { fill: var(--ink); } .d-arm { stroke: var(--ink); stroke-width: 3; } .d-rotor { fill: #9a9a9a; } .d-eye { fill: var(--red); }
@@ -327,6 +328,44 @@ body.show-notes .notes-panel { display: block; }
 .buyers span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
 .buyers p { margin: 0; font-size: 17px; line-height: 1.4; color: var(--ink-2); }
 .buyers b { color: var(--ink); font-weight: 700; }
+
+/* premium drone scene */
+.peaks { fill: #f5f5f5; }
+.chunks rect { fill: #bcbcbc; }
+.antenna { stroke: var(--ink); stroke-width: 2; }
+.st-led { fill: var(--red); }
+.s-what.is-active .st-led { animation: blink 1.2s steps(2, jump-none) infinite; }
+@keyframes blink { 50% { opacity: .15; } }
+.d-arm { stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; }
+.d-mast { fill: var(--ink); }
+.d-rotor { fill: #8f8f8f; opacity: .85; transform-box: fill-box; transform-origin: center; }
+.s-what.is-active .d-rotor { animation: rotor .09s linear infinite alternate; }
+.s-what.is-active .d-rotor.rb { animation-delay: -.045s; }
+@keyframes rotor { from { transform: scaleX(1); } to { transform: scaleX(.2); } }
+.d-body { fill: var(--ink); }
+.d-leg { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.d-eye { fill: var(--red); }
+.s-what.is-active .d-eye { animation: blink .8s steps(2, jump-none) infinite; }
+.d-bob { transform-box: fill-box; }
+.s-what.is-active .d-bob { animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(-2.5px); } 50% { transform: translateY(2.5px); } }
+.d-tilt { transform-box: fill-box; transform-origin: center; transition: transform .8s var(--ease); }
+.s-what.flying .d-tilt { transform: rotate(9deg); }
+.s-what.hover .d-tilt, .s-what.marked .d-tilt { transform: rotate(0deg); }
+.d-beam { fill: url(#beamGrad); opacity: 0; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(.2); transition: opacity .5s, transform .6s var(--ease); }
+.s-what.searching .d-beam, .s-what.locked .d-beam { opacity: 1; transform: none; }
+.s-what.searching .d-beam { animation: scan .9s ease-in-out infinite alternate; }
+.s-what.marked .d-beam { opacity: 0; }
+@keyframes scan { from { transform: skewX(-14deg); } to { transform: skewX(14deg); } }
+.marker-drop { transform-box: fill-box; transform-origin: center; }
+.s-what.marked .marker-drop { animation: drop .55s cubic-bezier(.55, 0, 1, .45) both; }
+@keyframes drop { from { transform: translateY(-58px); } 80% { transform: translateY(2px); } to { transform: none; } }
+.marker text { opacity: 0; transform: translateX(-10px); transition: opacity .5s var(--ease) .5s, transform .6s var(--ease) .5s; }
+.s-what.marked .marker text { opacity: 1; transform: none; }
+.duty { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; padding-top: 18px; border-top: 1.5px solid var(--ink); }
+.duty span { display: block; font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--red); margin-bottom: 6px; }
+.duty p { margin: 0; font-size: 26px; line-height: 1.3; letter-spacing: -0.015em; color: var(--ink-2); }
+.duty b { color: var(--ink); font-weight: 700; }
 
 /* ======================= part 4 · market ======================= */
 .mk { width: 1360px; margin-top: 50px; overflow: visible; }
