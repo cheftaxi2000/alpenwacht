@@ -57,28 +57,6 @@
     return d * 110 + 300;
   };
 
-  /* ---------- drone flight on the solution slide ---------- */
-  const flight = () => {
-    const fly = document.getElementById('fly');
-    const timer = document.getElementById('flightTimer');
-    if (!fly || !timer) return;
-    const total = 333;          // seconds: 5 km at 15 m/s
-    const fmt = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0');
-    if (reduce) { timer.textContent = fmt(total); return; }
-    timer.textContent = '0:00';
-    const delay = 5 * 110 + 300, dur = 2600;
-    setTimeout(() => { try { fly.beginElement(); } catch (e) { /* SMIL unsupported */ } }, delay);
-    let t0 = null;
-    const step = t => {
-      if (t0 === null) t0 = t + delay;
-      const p = Math.min(1, Math.max(0, (t - t0) / dur));
-      timer.textContent = fmt(total * (1 - Math.pow(1 - p, 2.2)));
-      if (p < 1) timer._raf = requestAnimationFrame(step);
-    };
-    cancelAnimationFrame(timer._raf);
-    timer._raf = requestAnimationFrame(step);
-  };
-
   /* ---------- navigation ---------- */
   const go = i => {
     i = Math.max(0, Math.min(slides.length - 1, i));
@@ -95,7 +73,6 @@
     progress.style.width = ((i + 1) / slides.length * 100) + '%';
     history.replaceState(null, '', '#' + (i + 1));
     sl.querySelectorAll('[data-count]').forEach(el => countUp(el, delayOf(el)));
-    if (sl.classList.contains('s-sol')) flight();
     const secs = +sl.dataset.secs;
     notesHead.textContent = 'Slide ' + (i + 1) + ' · ' + sl.dataset.title + (secs ? ' · say in ≈' + secs + ' s' : '');
     notesText.textContent = (sl.querySelector('.notes') || {}).textContent || '';
@@ -128,6 +105,14 @@
     const dx = e.changedTouches[0].clientX - sx;
     if (Math.abs(dx) > 50) (dx < 0 ? next : prev)();
     sx = null;
+  });
+
+  /* ---------- controls show on mouse move, hide after 2 s ---------- */
+  let uiTimer = 0;
+  document.addEventListener('pointermove', () => {
+    document.body.classList.add('show-ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('show-ui'), 2000);
   });
 
   /* ---------- fullscreen + notes ---------- */

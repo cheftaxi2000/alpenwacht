@@ -189,70 +189,6 @@
       <aside class="notes">“And today’s rescue is too slow. The median burial in Switzerland lasts 35 minutes. Almost half waited longer, and only 16 percent of them survived.”</aside>
     </section>
 
-    <!-- ============ 4 · Why our solution helps (≈12 s) ============ -->
-    <section class="slide s-sol" data-title="Our answer" data-secs="12">
-      <p class="eyebrow a" style="--d:0"><b>Our answer</b> · ALPENWACHT rescue mode</p>
-      <h2 class="a" style="--d:1">The drone is <span class="hot">already on the mountain.</span></h2>
-
-      <div class="row">
-        <div class="map a" style="--d:2">
-          <svg viewBox="0 0 640 520" role="img" aria-label="Map: a drone Nest in the valley, a 5 km and a 10 km range ring, and an avalanche 5 km away. The drone flies there in about 5 and a half minutes.">
-            <path class="contour" d="M0 170 C120 150 200 190 320 160 S520 120 640 150"/>
-            <path class="contour" d="M0 230 C140 210 220 250 340 220 S540 190 640 215"/>
-            <path class="contour" d="M0 300 C130 285 240 320 360 290 S540 270 640 290"/>
-            <path class="contour" d="M0 380 C150 365 250 395 380 370 S560 350 640 370"/>
-            <path d="M0 120 L80 92 L150 112 L230 62 L330 104 L420 46 L520 94 L640 72 V0 H0Z" fill="rgba(220,232,255,.05)"/>
-            <path d="M0 120 L80 92 L150 112 L230 62 L330 104 L420 46 L520 94 L640 72" fill="none" stroke="rgba(220,232,255,.25)" stroke-width="2"/>
-
-            <circle class="ring" cx="150" cy="430" r="300"/>
-            <circle class="ring5" cx="150" cy="430" r="150"/>
-            <text x="455" y="448" style="fill:var(--brand)">10 km range</text>
-            <text x="306" y="448" style="fill:var(--brand)">5 km</text>
-
-            <!-- avalanche -->
-            <path class="release" d="M300 196 C320 188 344 190 362 200"/>
-            <path class="debris" d="M318 214 C334 244 306 292 290 320 C278 342 248 350 236 336 C226 320 262 286 296 236 Z"/>
-            <text class="lab" x="372" y="290">avalanche</text>
-            <text x="372" y="312">5 km from the Nest</text>
-
-            <!-- flight path -->
-            <path id="flight" class="path draw" pathLength="1" d="M150 430 C176 396 214 360 264 330" style="--d:5"/>
-
-            <!-- village + nest -->
-            <g fill="rgba(220,232,255,.35)">
-              <rect x="88" y="452" width="12" height="10" rx="2"/><rect x="106" y="462" width="12" height="10" rx="2"/>
-              <rect x="80" y="474" width="12" height="10" rx="2"/><rect x="100" y="482" width="12" height="10" rx="2"/>
-            </g>
-            <rect class="nest" x="138" y="420" width="24" height="18" rx="4"/>
-            <text class="lab" x="174" y="444">Nest</text>
-            <text x="174" y="466">DJI Dock 3</text>
-
-            <!-- drone -->
-            <g id="drone">
-              <circle r="11" fill="var(--brand)"/>
-              <g fill="var(--ink)"><circle cx="-10" cy="-10" r="4"/><circle cx="10" cy="-10" r="4"/><circle cx="-10" cy="10" r="4"/><circle cx="10" cy="10" r="4"/></g>
-              <animateMotion id="fly" dur="2.6s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".3 .1 .2 1" path="M150 430 C176 396 214 360 264 330"/>
-            </g>
-          </svg>
-          <div class="clock">
-            <div class="timer" id="flightTimer">0:00</div>
-            <span>flight time to 5 km at 15 m/s (dock mode). Still before minute 18.</span>
-          </div>
-        </div>
-
-        <ol class="steps">
-          <li class="a" style="--d:4"><b>Alarm → starts by itself</b><span>A Rega or emergency call, radar or infrasound triggers the Nest. No pilot has to drive up.</span></li>
-          <li class="a" style="--d:5"><b>Finds</b><span>Thermal and RGB camera + AI spot partially buried people and equipment on the debris.</span></li>
-          <li class="a" style="--d:6"><b>Guides</b><span>Live picture to Rega, marker drop, GPS points. Rescuers dig in the right place.</span></li>
-          <li class="a" style="--d:7"><b>Protects</b><span>Watches the slope for a second avalanche while rescuers work.</span></li>
-          <li class="later a" style="--d:8">Fully buried people need LVS or RECCO: that payload is on our roadmap. The rest of the year, the same Nest scans for hazards.</li>
-        </ol>
-      </div>
-
-      <p class="src">Hardware: DJI Dock 3 + Matrice 4TD, 10 km radius; 15 m/s is DJI’s normal-mode speed in dock operation. Launch time not included.</p>
-      <aside class="notes">“ALPENWACHT puts a drone station on the mountain. On an alarm it starts by itself, is over the avalanche within minutes, spots victims and gear, and guides rescuers to the right spot.”</aside>
-    </section>
-
     <!-- ============ Backup · sources (not presented) ============ -->
     <section class="slide s-sources" data-title="Sources" data-secs="0">
       <p class="eyebrow a" style="--d:0"><b>Backup</b> · not part of the 45 seconds</p>
@@ -268,16 +204,13 @@
           <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">PMC12506530</a></li>
         <li><b>Victims are almost always recreationists</b> on tour or off-piste. SLF analysis of avalanche victims since 1936
           (<a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>).</li>
-        <li><b>Dock 3 / Matrice 4TD:</b> 10 km radius, landing up to 12 m/s wind, 15 m/s forward speed in normal mode.
-          <a href="https://enterprise.dji.com/dock-3/specs">DJI specs</a></li>
-        <li><b>Flight time</b> 5 km ÷ 15 m/s ≈ 5 min 33 s. Our own calculation, without launch time and wind.</li>
       </ul>
       <aside class="notes">Backup only. Show it if the jury asks where the numbers come from.</aside>
     </section>
 
     <div class="chrome" aria-hidden="true">
       <span class="phase"><i class="on"></i><i></i><i></i><i></i>&nbsp;Phase 1 · The problem</span>
-      <span class="count" id="count">1 / 5</span>
+      <span class="count" id="count">1 / 4</span>
     </div>
     <div class="progress" id="progress"></div>
   </div>

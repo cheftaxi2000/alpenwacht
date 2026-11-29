@@ -67,7 +67,6 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; letter-spacing: -0.025em; }
 h2 { font-size: 62px; line-height: 1.04; font-weight: 760; max-width: 1220px; }
 h2 em { font-style: normal; color: var(--data); }
-h2 .hot { color: var(--brand); }
 .lead { margin: 22px 0 0; font-size: 27px; line-height: 1.4; color: var(--ink-2); max-width: 1080px; }
 .lead b, .lead strong { color: var(--ink); font-weight: 650; }
 
@@ -95,7 +94,7 @@ h2 .hot { color: var(--brand); }
 /* ---------- controls (outside the stage, not scaled) ---------- */
 .controls {
   position: fixed; right: 16px; bottom: 14px; z-index: 5;
-  display: flex; gap: 6px; opacity: .25; transition: opacity .25s;
+  display: flex; gap: 6px; opacity: 0; transition: opacity .25s;
 }
 .controls:hover, .controls:focus-within, body.show-ui .controls { opacity: 1; }
 .controls a, .controls button {
@@ -202,40 +201,6 @@ svg.chart { display: block; width: 100%; height: auto; overflow: visible; }
 .legend i { width: 18px; height: 18px; border-radius: 4px; display: inline-block; }
 .legend i.sv { background: var(--data); }
 .legend i.dd { background: var(--data-dim); border: 1.5px solid rgba(125, 180, 255, .45); }
-
-/* ---------- 4 · our answer ---------- */
-.s-sol .row { margin-top: 30px; gap: 60px; flex: 1; align-items: stretch; }
-.map { width: 700px; flex: none; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; position: relative; overflow: hidden; }
-.map svg { width: 100%; height: 100%; display: block; }
-.map text { font-family: var(--font); font-size: 17px; fill: var(--ink-2); }
-.map .contour { fill: none; stroke: rgba(220, 232, 255, .08); stroke-width: 1.5; }
-.map .ring { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-dasharray: 6 8; opacity: .6; }
-.map .ring5 { fill: var(--brand-dim); stroke: var(--brand); stroke-width: 1.2; opacity: .8; }
-.map .path { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linecap: round; }
-.map .debris { fill: #dfe8f7; opacity: .85; }
-.map .release { fill: none; stroke: #dfe8f7; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 7; }
-.map .nest { fill: var(--brand); }
-.map .lab { fill: var(--ink); font-weight: 700; }
-.map .clock {
-  position: absolute; right: 22px; top: 20px; text-align: right;
-  background: rgba(10, 17, 32, .82); border: 1px solid var(--line-2); border-radius: 14px; padding: 12px 18px;
-}
-.map .clock .timer { color: var(--brand); font-size: 54px; line-height: 1; }
-.map .clock span { display: block; font-size: 15px; color: var(--muted); margin-top: 6px; max-width: 220px; }
-
-.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; flex: 1; counter-reset: st; }
-.steps li {
-  counter-increment: st; position: relative; padding: 16px 22px 16px 78px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
-}
-.steps li::before {
-  content: counter(st); position: absolute; left: 22px; top: 16px; width: 38px; height: 38px; border-radius: 50%;
-  background: var(--brand-dim); color: var(--brand); font-weight: 800; font-size: 19px; display: flex; align-items: center; justify-content: center;
-}
-.steps b { display: block; font-size: 24px; }
-.steps span { display: block; font-size: 18px; color: var(--ink-2); margin-top: 4px; line-height: 1.35; }
-.steps .later { font-size: 16px; color: var(--muted); padding: 4px 4px 0; background: none; border: 0; }
-.steps .later::before { display: none; }
 
 /* ---------- backup · sources ---------- */
 .sources { margin: 40px 0 0; padding: 0; list-style: none; columns: 2; column-gap: 70px; }
