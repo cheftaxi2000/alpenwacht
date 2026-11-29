@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ALPENWACHT · Pitch</title>
-  <meta name="description" content="Jury pitch slides: part 1 (the problem) and part 3 (business).">
+  <meta name="description" content="Jury pitch slides: problem, solution, business and funding.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/deck.css?v=11">
+  <link rel="stylesheet" href="assets/deck.css?v=14">
 </head>
 <body>
 
@@ -145,6 +145,62 @@
       </svg>
 
       <aside class="notes">“And help arrives too late. The median burial in Switzerland lasts 35 minutes. Almost half waited longer, and only 16 percent of them survived.”</aside>
+    </section>
+
+    <!-- ===================== PART 2 · THE SOLUTION ===================== -->
+
+    <!-- What our drone does + who buys (≈45 s) -->
+    <section class="slide s-what" data-title="What we do" data-secs="45" data-part="2" data-part-name="The solution">
+      <h2 class="reveal">We find the signal. Rescuers <span class="hl">dig.</span></h2>
+
+      <svg class="mission" viewBox="0 0 1360 236" role="img"
+           aria-label="A drone takes off from a station on the mountain, flies to the avalanche, follows the buried person's beacon signal and drops a marker on the spot.">
+        <path class="terrain" d="M0 116 L150 116 L470 196 L1360 214 V236 H0Z"/>
+        <path class="terrain-line" d="M0 116 L150 116 L470 196 L1360 214"/>
+        <path class="debris" d="M872 206 C950 168 1150 164 1258 213 Z"/>
+        <rect class="victim" x="1046" y="194" width="44" height="11" rx="5"/>
+        <g class="beacon">
+          <circle class="ring r1" cx="1072" cy="199" r="6"/>
+          <circle class="ring r2" cx="1072" cy="199" r="6"/>
+          <circle class="ring r3" cx="1072" cy="199" r="6"/>
+          <circle class="core" cx="1072" cy="199" r="5"/>
+        </g>
+        <rect class="station" x="48" y="86" width="64" height="30"/>
+        <text class="m-lbl" x="48" y="146">STATION</text>
+        <text class="m-lbl m-lbl-r" x="1258" y="232" text-anchor="end">AVALANCHE</text>
+
+        <path class="flight" d="M80 76 C 320 6 640 16 860 56 L 930 92 L 990 66 L 1040 106 L 1076 90 L 1072 118"/>
+        <line class="lock" x1="1072" y1="128" x2="1072" y2="190"/>
+        <g class="marker">
+          <circle class="flash" cx="1072" cy="188" r="10"/>
+          <rect x="1065" y="181" width="14" height="14" transform="rotate(45 1072 188)"/>
+          <text x="1100" y="150">DIG HERE</text>
+        </g>
+        <g id="wdDrone" transform="translate(80 76)">
+          <line x1="-28" y1="-9" x2="28" y2="-9" class="d-arm"/>
+          <ellipse cx="-28" cy="-12" rx="14" ry="3" class="d-rotor"/>
+          <ellipse cx="28" cy="-12" rx="14" ry="3" class="d-rotor"/>
+          <rect x="-17" y="-8" width="34" height="13" rx="4" class="d-body"/>
+          <circle cx="0" cy="9" r="4" class="d-eye"/>
+          <animateMotion id="wdFly" dur="4.2s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".35 0 .25 1"
+                         path="M0 0 C 240 -70 560 -60 780 -20 L 850 16 L 910 -10 L 960 30 L 996 14 L 992 42"/>
+        </g>
+      </svg>
+
+      <div class="msteps">
+        <div class="ms" data-ms="1"><b>01</b><h3>Alarm</h3><p>The ski patrol taps Start. The drone takes off by itself.</p></div>
+        <div class="ms" data-ms="2"><b>02</b><h3>Search</h3><p>It flies to the avalanche and follows the beacon’s radio signal.</p></div>
+        <div class="ms" data-ms="3"><b>03</b><h3>Mark</h3><p>Flash and siren show where to dig, about 6.5 minutes sooner.</p></div>
+      </div>
+
+      <div class="buyers">
+        <div class="fade-up" style="--delay:5000ms"><span>Who buys</span><p><b>Alpine Rescue Switzerland.</b> Rega + SAC, 84 stations, 3,400 rescuers.</p></div>
+        <div class="fade-up" style="--delay:5150ms"><span>Why us</span><p>Its drone strategy (Oct 2025): stations buy support from specialists, <b>not drones.</b></p></div>
+        <div class="fade-up" style="--delay:5300ms"><span>How we earn</span><p><b>Readiness fee</b> per region + <b>fee per mission.</b> Paid by cantons; ski resorts buy hazard mapping.</p></div>
+        <div class="fade-up" style="--delay:5450ms"><span>Where next</span><p>Rescue drills first, measuring time to first signal. Then <b>ICAR: 41 countries.</b></p></div>
+      </div>
+
+      <aside class="notes">“Our drone waits on the mountain. On an alarm it flies to the avalanche, follows the buried person’s beacon and marks the spot, so rescuers dig minutes sooner. Who buys? Alpine Rescue Switzerland, the Rega and SAC foundation with 84 stations and 3,400 rescuers. Its October 2025 drone strategy says stations won’t own drones, they buy support from specialists. That’s us. The cantons fund this through service agreements, and ski resorts buy our hazard mapping. We charge an annual readiness fee per region plus a fee per mission. We start at rescue drills, measuring time to first signal, and then expand through ICAR’s 41 countries.”</aside>
     </section>
 
     <!-- ===================== PART 3 · BUSINESS ===================== -->
@@ -290,6 +346,109 @@
       <aside class="notes">“For the ski area that’s about one percent of its lift revenue. For us it’s a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
     </section>
 
+    <!-- ===================== PART 4 · FUNDING ===================== -->
+
+    <!-- Market (≈10 s) -->
+    <section class="slide s-market" data-title="Market" data-secs="10" data-part="4" data-part-name="Funding">
+      <h2 class="reveal">Switzerland first. Then the <span class="hl">world.</span></h2>
+
+      <svg class="mk" viewBox="0 0 1360 440" role="img"
+           aria-label="Market per year. Switzerland: TAM about CHF 21 million, SAM 16 million, SOM 1.5 million in 5 years. Worldwide: TAM about 150 million, SAM 50 million, SOM 10 to 20 million in 10 years. Square areas are to scale.">
+        <!-- Switzerland, same scale as worldwide -->
+        <rect class="sq sq-tam" x="0" y="270.3" width="149.7" height="149.7" style="--q:0" data-tip="Switzerland · TAM|~CHF 21M per year"/>
+        <rect class="sq sq-sam" x="0" y="289.4" width="130.6" height="130.6" style="--q:1" data-tip="Switzerland · SAM|~CHF 16M per year"/>
+        <rect class="sq sq-som" x="0" y="380" width="40" height="40" style="--q:2" data-tip="Switzerland · SOM|~CHF 1.5M per year in 5 years"/>
+        <g class="mk-txt" style="--q:3">
+          <text class="mk-h" x="186" y="290">SWITZERLAND</text>
+          <text x="186" y="334"><tspan class="mk-v">21M</tspan><tspan class="mk-k" dx="10">TAM</tspan></text>
+          <text x="186" y="374"><tspan class="mk-v">16M</tspan><tspan class="mk-k" dx="10">SAM</tspan></text>
+          <text x="186" y="414"><tspan class="mk-v hot">1.5M</tspan><tspan class="mk-k" dx="10">SOM in 5 years</tspan></text>
+        </g>
+
+        <!-- worldwide -->
+        <rect class="sq sq-tam" x="600" y="20" width="400" height="400" style="--q:4" data-tip="Worldwide · TAM|~CHF 150M per year · ~2,000 ski resorts + infrastructure"/>
+        <rect class="sq sq-sam" x="600" y="189.1" width="230.9" height="230.9" style="--q:5" data-tip="Worldwide · SAM|~CHF 50M per year · large Alpine and North American resorts + public infrastructure"/>
+        <rect class="sq sq-som" x="600" y="293.5" width="126.5" height="126.5" style="--q:6" data-tip="Worldwide · SOM|CHF 10–20M per year in 10 years"/>
+        <g class="mk-txt" style="--q:7">
+          <text class="mk-h" x="1040" y="40">WORLDWIDE</text>
+          <text x="1040" y="92"><tspan class="mk-v">150M</tspan><tspan class="mk-k" dx="10">TAM</tspan></text>
+          <text class="mk-s" x="1040" y="118">~2,000 ski resorts + infrastructure</text>
+          <text x="1040" y="206"><tspan class="mk-v">50M</tspan><tspan class="mk-k" dx="10">SAM</tspan></text>
+          <text class="mk-s" x="1040" y="232">large Alpine and North American</text>
+          <text class="mk-s" x="1040" y="254">resorts + public infrastructure</text>
+          <text x="1040" y="326"><tspan class="mk-v hot">10–20M</tspan></text>
+          <text class="mk-s" x="1040" y="352">SOM in 10 years</text>
+          <text class="mk-s" x="1040" y="416">CHF per year · square area to scale</text>
+        </g>
+      </svg>
+
+      <aside class="notes">“The market: about 21 million francs a year in Switzerland, about 150 million worldwide. We aim for 1.5 million in five years and 10 to 20 million worldwide in ten.”</aside>
+    </section>
+
+    <!-- Funding roadmap (≈25 s) -->
+    <section class="slide s-fund" data-title="Funding" data-secs="25" data-part="4" data-part-name="Funding">
+      <h2 class="reveal">From zero to <span class="hl">CHF 20M</span> a year in 10 years.</h2>
+      <p class="lede fade-up" style="--delay:600ms">Step one is non-dilutive: <b>ETH Pioneer Fellowship + Venture Kick.</b></p>
+
+      <svg class="fund" viewBox="0 0 1360 470" role="img"
+           aria-label="Funding rounds: grants up to CHF 0.27 million in 2027, pre-seed up to 0.85 million in 2028, seed 2 to 3 million in 2029, Series A 6 to 10 million in 2031, Series B 15 to 25 million in 2033 to 2034. Recurring revenue: 0.05 million in 2028, 0.7 in 2029, 2.5 in 2031, 10 in 2033, 10 to 20 million in 2036.">
+        <!-- legend -->
+        <g class="f-legend">
+          <rect x="1150" y="22" width="14" height="14"/><text x="1174" y="34">recurring revenue</text>
+          <rect x="1150" y="46" width="14" height="14" class="lg-red"/><text x="1174" y="58">funding round</text>
+          <text x="1150" y="82" class="lg-grey">valuation in grey</text>
+          <text x="1150" y="104" class="lg-grey">CHF million</text>
+        </g>
+
+        <!-- funding rounds -->
+        <g class="round" style="--r:0" data-tip="2027 · Grants (non-dilutive)|ETH Pioneer Fellowship CHF 120k + Venture Kick up to CHF 150k">
+          <line x1="68" x2="68" y1="88" y2="400"/><text class="r-n" x="68" y="34">GRANTS</text><text class="r-a" x="68" y="72">0.27</text></g>
+        <g class="round" style="--r:1" data-tip="2028 · Pre-seed|up to CHF 850k · Kickfund">
+          <line x1="204" x2="204" y1="88" y2="400"/><text class="r-n" x="204" y="34">PRE-SEED</text><text class="r-a" x="204" y="72">0.85</text></g>
+        <g class="round" style="--r:2" data-tip="2029 · Seed|CHF 2–3M · Swiss deep-tech VCs + strategic partner">
+          <line x1="340" x2="340" y1="88" y2="400"/><text class="r-n" x="340" y="34">SEED</text><text class="r-a" x="340" y="72">2–3</text></g>
+        <g class="round" style="--r:3" data-tip="2031 · Series A|CHF 6–10M · European deep-tech and climate VCs + strategics">
+          <line x1="612" x2="612" y1="88" y2="400"/><text class="r-n" x="612" y="34">SERIES A</text><text class="r-a" x="612" y="72">6–10</text></g>
+        <g class="round" style="--r:4" data-tip="2033–34 · Series B|CHF 15–25M · growth and corporate VCs">
+          <line x1="952" x2="952" y1="88" y2="400"/><text class="r-n" x="952" y="34">SERIES B</text><text class="r-a" x="952" y="72">15–25</text></g>
+
+        <!-- recurring revenue -->
+        <g class="rev" style="--b:0" data-tip="2028 · 1 site|Revenue ~CHF 0.05M · valuation ~CHF 2.5M">
+          <rect class="bar" x="172" y="396" width="64" height="4"/><text class="v" x="204" y="384">0.05</text><text class="val" x="204" y="360">2.5</text></g>
+        <g class="rev" style="--b:1" data-tip="2029 · 5–10 sites|Revenue ~CHF 0.7M · valuation ~CHF 6M">
+          <rect class="bar" x="308" y="391.95" width="64" height="8.05"/><text class="v" x="340" y="380">0.7</text><text class="val" x="340" y="356">6</text></g>
+        <g class="rev" style="--b:2" data-tip="2031 · 20–30 sites|Revenue ~CHF 2.5M · valuation ~CHF 15M">
+          <rect class="bar" x="580" y="371.25" width="64" height="28.75"/><text class="v" x="612" y="359">2.5</text><text class="val" x="612" y="335">15</text></g>
+        <g class="rev" style="--b:3" data-tip="2033 · 80–100 sites|Revenue ~CHF 10M · valuation ~CHF 45M">
+          <rect class="bar" x="852" y="285" width="64" height="115"/><text class="v" x="884" y="273">10</text><text class="val" x="884" y="249">45</text></g>
+        <g class="rev" style="--b:4" data-tip="2036 · 200–300 sites|Revenue CHF 10–20M · exit valuation CHF 60–100M">
+          <rect class="bar range" x="1260" y="170" width="64" height="115"/>
+          <rect class="bar" x="1260" y="285" width="64" height="115"/><text class="v" x="1292" y="158">10–20</text><text class="val" x="1292" y="134">exit 60–100</text></g>
+
+        <line class="f-axis" x1="0" x2="1360" y1="400" y2="400"/>
+        <g class="years">
+          <text x="68" y="430" class="y-on">2027</text><text x="204" y="430" class="y-on">2028</text><text x="340" y="430" class="y-on">2029</text>
+          <text x="476" y="430">2030</text><text x="612" y="430" class="y-on">2031</text><text x="748" y="430">2032</text>
+          <text x="884" y="430" class="y-on">2033</text><text x="1020" y="430">2034</text><text x="1156" y="430">2035</text>
+          <text x="1292" y="430" class="y-on">2036</text>
+        </g>
+        <g class="sites">
+          <text x="204" y="456">1 site</text><text x="340" y="456">5–10 sites</text><text x="612" y="456">20–30 sites</text>
+          <text x="884" y="456">80–100 sites</text><text x="1292" y="456">200–300 sites</text>
+        </g>
+      </svg>
+
+      <aside class="notes">“We start non-dilutive with the ETH Pioneer Fellowship and Venture Kick. Then pre-seed in 2028, seed in 2029 and Series A in 2031. From one site in 2028 to up to 20 million francs recurring revenue in ten years.”</aside>
+    </section>
+
+    <!-- Closing (≈6 s) -->
+    <section class="slide s-close" data-title="Closing" data-secs="6" data-part="4" data-part-name="Funding">
+      <p class="close-1 reveal">Every minute counts.</p>
+      <p class="close-2 reveal" style="--base:900ms">Our drone is already there.</p>
+      <i class="close-rule" aria-hidden="true"></i>
+      <aside class="notes">“Every minute counts. Our drone is already there.”</aside>
+    </section>
+
     <!-- ===================== BACKUP ===================== -->
     <section class="slide s-sources" data-title="Sources" data-secs="0" data-part="0" data-part-name="Sources">
       <h2 class="reveal">Sources</h2>
@@ -297,27 +456,38 @@
         <div>
           <h4>The problem</h4>
           <ul>
-            <li><b>21 avalanche deaths per year</b> (20-year average) and 23 in winter 2023/24: SLF, reported by
-              <a href="https://www.srf.ch/news/schweiz/wintersaison-2023-24-etwas-mehr-lawinentote-in-diesem-winter-als-durchschnittlich">SRF</a> and
+            <li><b>21 avalanche deaths per year</b> (20-year average), 23 in winter 2023/24: SLF via
+              <a href="https://www.srf.ch/news/schweiz/wintersaison-2023-24-etwas-mehr-lawinentote-in-diesem-winter-als-durchschnittlich">SRF</a>,
               <a href="https://www.suedostschweiz.ch/ereignisse/winter-202324-23-lawinentote-in-der-schweiz-mehr-als-die-haelfte-im-kanton-graubuenden-59182">Südostschweiz</a>.</li>
-            <li><b>Victims are almost always recreationists</b> on tour or off-piste: SLF analysis of avalanche victims since 1936
-              (<a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>).</li>
-            <li><b>Survival curve (91% at 18 min, 34% at 35 min), median burial 35 min, survival by burial time (946 complete burials, 1980–2005):</b>
-              Haegeli, Falk, Brugger, Etter, Boyd. CMAJ 2011;183(7):789–795 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
-            <li><b>Suffocation is the main cause of death</b> (72% of autopsied victims): scoping review of forensic data
-              (<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">PMC12506530</a>).</li>
+            <li><b>Victims are almost always recreationists:</b>
+              <a href="https://wsl.ch/fileadmin/user_upload/News/Archiv_Migration_2023/News_SLF/2016/11/Wie_hat_sich_die_Anzahl_Lawinenopfer_veraendert/Jb2016_Final_PDF_Kurt_Winkler.pdf">Winkler, SLF</a>.</li>
+            <li><b>91% at 18 min, 34% at 35 min, median burial 35 min, survival by burial time:</b> Haegeli et al., CMAJ 2011;183(7):789–795
+              (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3080528/">PMC3080528</a>).</li>
+            <li><b>Suffocation is the main cause of death</b> (72% of autopsied victims):
+              <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12506530/">scoping review, PMC12506530</a>.</li>
           </ul>
         </div>
         <div>
-          <h4>Business</h4>
+          <h4>Solution &amp; business</h4>
           <ul>
-            <li><b>Costs per phase and per station, price 45 000 CHF/year, margin, payback:</b> team calculation, Nov 2026.
-              Payback = 58 000 ÷ (45 000 − 19 546 running cost per year) ≈ 2.3 years.</li>
-            <li><b>Assumptions:</b> Matrice 400 at 15 000 CHF incl. batteries (no public DJI price, dealer quote pending); 10 m/s,
-              6 min flight, terrain factor 0.7 → ≈ 28.5 km² per station; medium ski area ≈ 50 km² freeride and 20 lifts; 1 € = 0.94 CHF.</li>
-            <li><b>Lift revenue:</b> 1 774 Swiss lift installations earned 801 Mio CHF in one winter (Beobachter).
-              Medium area: 90 000 ÷ (20 × 451 500) ≈ 1%.</li>
-            <li><b>Matrice 400 data:</b> DJI specs.</li>
+            <li><b>Alpine Rescue Switzerland: 84 stations, 3,400 rescuers:</b>
+              <a href="https://www.api.news.apps.be.ch/api/news/e8a1f133-000e-4ce3-a73c-f1e3199b5114/content/992debf8-e435-4caf-ba55-778fc5e92138/assets/preview/3b1a1242-f4b7-4022-82a1-cedc3f5a038a/2502_Factsheet_ARS.pdf">ARS factsheet, Feb 2025</a>.</li>
+            <li><b>Drone strategy:</b> ARS “Drone Approach”, ICAR, 9 Oct 2025
+              (<a href="https://www.alpine-rescue.org/system/production/article/documents/file/005/313/b30cb1766a1d0773bc801b7c2d3774d39ab1324b8044c6387e3e78e61d86d339/20251009-1330-ARS-Drone-Approach.pdf">PDF</a>).</li>
+            <li><b>ICAR: 141 member organisations in 41 countries</b> (Aug 2025):
+              <a href="https://www.alpine-rescue.org/articles/1878--icar-international-mountain-rescue-day">alpine-rescue.org</a>.</li>
+            <li><b>6.5 min sooner:</b> rescuers on site from minute 15, beacon search ≈ 4 min and probing ≈ 3.5 min today, 1 min of probing with a marker (team estimate, LVS test 2022).</li>
+            <li><b>Phases, costs per station, 45 000 CHF/year, margin, payback:</b> team calculation, Nov 2026. Matrice 400 price is an assumption (dealer quote pending).</li>
+            <li><b>Lift revenue:</b> 1 774 installations, 801 Mio CHF in one winter (Beobachter).</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Market &amp; funding</h4>
+          <ul>
+            <li><b>TAM / SAM / SOM, revenue, sites and valuation:</b> team assumptions, Nov 2026. Multiples of 3–6× revenue, because of hardware, a seasonal niche market and slow sales cycles.</li>
+            <li><b>ETH Pioneer Fellowship:</b> CHF 120k for 12 months (deep-tech track), per the 2026 call.</li>
+            <li><b>Venture Kick:</b> up to CHF 150k in three stages (10k → 40k → 100k).</li>
+            <li><b>Pre-seed to Series B:</b> Kickfund, Swiss and European deep-tech, climate, growth and corporate VCs: team plan.</li>
           </ul>
         </div>
       </div>
@@ -348,6 +518,6 @@
   <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>restarts at each new part · R resets it</small></div>
 </div>
 
-<script src="assets/deck.js?v=11"></script>
+<script src="assets/deck.js?v=14"></script>
 </body>
 </html>

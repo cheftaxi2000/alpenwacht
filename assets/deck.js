@@ -135,6 +135,36 @@
     };
   })();
 
+  /* ---------- the drone mission (part 2) ---------- */
+  const mission = (() => {
+    const sl = stage.querySelector('.s-what');
+    if (!sl) return { start() {}, stop() {} };
+    const fly = $('wdFly'), drone = $('wdDrone'), flight = sl.querySelector('.flight');
+    flight.setAttribute('pathLength', '1');
+    const steps = [...sl.querySelectorAll('.ms')];
+    const setStep = n => steps.forEach((s, k) => { s.classList.toggle('on', k === n - 1); s.classList.toggle('done', k < n - 1); });
+    let timers = [];
+    const later = (ms, f) => timers.push(setTimeout(f, ms));
+    const stop = () => { timers.forEach(clearTimeout); timers = []; };
+    return {
+      start() {
+        stop();
+        sl.classList.remove('flying', 'locked', 'marked');
+        setStep(0);
+        if (reduce) {
+          drone.setAttribute('transform', 'translate(1072 118)');
+          sl.classList.add('flying', 'locked', 'marked'); setStep(3); return;
+        }
+        const t0 = 900;
+        later(t0, () => { setStep(1); sl.classList.add('flying'); try { fly.beginElement(); } catch (e) { drone.setAttribute('transform', 'translate(1072 118)'); } });
+        later(t0 + 1100, () => setStep(2));
+        later(t0 + 3300, () => sl.classList.add('locked'));
+        later(t0 + 4200, () => { setStep(3); sl.classList.add('marked'); });
+      },
+      stop
+    };
+  })();
+
   /* ---------- build steps inside one slide (data-steps) ---------- */
   const stepsOf = sl => +(sl.dataset.steps || 0);
   const setStep = (sl, n) => {
@@ -178,6 +208,7 @@
 
     sl.querySelectorAll('[data-count]').forEach(countUp);
     if (sl.classList.contains('s-clock')) clock.start(); else clock.stop();
+    if (sl.classList.contains('s-what')) mission.start(); else mission.stop();
     snow.toggle(sl.classList.contains('s-open'));
 
     const secs = +sl.dataset.secs;
