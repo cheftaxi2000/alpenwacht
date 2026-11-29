@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ALPENWACHT · Pitch</title>
   <meta name="description" content="Jury pitch slides: phase 1 (the problem) and phase 3 (business).">
-  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/deck.css?v=4">
 </head>
 <body>
 
@@ -41,8 +41,8 @@
         <div class="people" id="people" role="img" aria-label="21 person icons: one for each avalanche death per year"></div>
       </div>
 
-      <div class="phasebar a" style="--d:5" aria-label="Pitch phase 1 of 4">
-        <span class="on">1 · The problem</span><span>Phase 2</span><span>3 · Business</span><span>Phase 4</span>
+      <div class="phasebar a" style="--d:5" aria-label="Pitch part 1 of 4">
+        <span class="on">1 · The problem</span><span>Part 2</span><span>3 · Business</span><span>Part 4</span>
       </div>
 
       <p class="src">SLF via SRF / Südostschweiz: 20-year average of 21 avalanche deaths per year; 23 deaths since October in winter 2023/24.</p>
@@ -189,67 +189,110 @@
       <aside class="notes">“And today’s rescue is too slow. The median burial in Switzerland lasts 35 minutes. Almost half waited longer, and only 16 percent of them survived.”</aside>
     </section>
 
-    <!-- ============ Phase 3 · 1 · Roadmap and cost per step (≈24 s) ============ -->
-    <section class="slide s-road" data-title="The plan" data-secs="24" data-phase="3" data-phase-name="Business">
-      <p class="eyebrow a" style="--d:0"><b>Phase 3 · Business</b> · our plan in three steps</p>
-      <h2 class="a" style="--d:1">From prototype to every ski area. <em>≈ 73 000 CHF</em> to a running station.</h2>
+    <!-- ============ Part 3 · 1 · Roadmap: overview → zoom into each phase → total (5 clicks) ============ -->
+    <section class="slide s-road" data-title="The plan" data-secs="30" data-phase="3" data-phase-name="Business" data-steps="4">
+      <p class="eyebrow a" style="--d:0"><b>Business</b> · how we get to every ski area</p>
+      <h2 class="a" style="--d:1">Three phases, each one <em>proves</em> the next.</h2>
 
-      <div class="road">
+      <div class="phases" id="phases">
         <div class="track" aria-hidden="true"><i></i></div>
 
-        <article class="step a" style="--d:3">
-          <div class="node"><span>1</span><b>Month 0–3</b></div>
-          <h3>Prototype</h3>
-          <p>Prove that a drone finds an avalanche beacon (LVS) in the snow. Kit drone, our own search software.</p>
-          <div class="cost"><span data-count="3000">3 000</span><small>CHF · one-off</small></div>
-          <div class="costbar" role="img" aria-label="About 3 000 CHF: 2 246 hardware, 500 batteries and spare parts">
-            <i class="hw" style="--w:3.21%" data-tip="Hardware · 2 246 CHF|Kit drone, 2 LVS, Raspberry Pi, carbon boom, radio receiver"></i>
-            <i class="st" style="--w:0.71%" data-tip="Testing · 500 CHF|Batteries and spare propellers"></i>
+        <!-- Phase 1 -->
+        <article class="ph" style="--d:3">
+          <div class="ph-main">
+            <div class="node"><span>1</span><b>Month 0–3</b></div>
+            <h3>Prototype</h3>
+            <p class="goal">Prove that a drone finds an avalanche beacon in the snow.</p>
+            <div class="cost"><span data-count="3000">3 000</span><small>CHF<br>one-off</small></div>
+            <p class="proof"><b>Done when:</b> the drone flies to a buried beacon on its own.</p>
+          </div>
+          <div class="ph-detail">
+            <h4>What it consists of</h4>
+            <ul class="items">
+              <li class="i-hw" style="--v:1;--k:0"><span><b>Kit drone</b><small>free PX4 flight software, fully programmable</small></span><i></i><em>1 000</em></li>
+              <li class="i-hw" style="--v:.846;--k:1"><span><b>2 avalanche beacons (LVS)</b><small>one buried as “victim”, one on the drone</small></span><i></i><em>846</em></li>
+              <li class="i-st" style="--v:.5;--k:2"><span><b>Batteries &amp; propellers</b><small>so we can test a lot</small></span><i></i><em>500</em></li>
+              <li class="i-hw" style="--v:.2;--k:3"><span><b>Carbon boom</b><small>keeps the beacon away from motor noise</small></span><i></i><em>200</em></li>
+              <li class="i-hw" style="--v:.1;--k:4"><span><b>Raspberry Pi</b><small>reads the beacon, tells the drone where to fly</small></span><i></i><em>100</em></li>
+              <li class="i-hw" style="--v:.1;--k:5"><span><b>Radio receiver</b><small>measures how much the motors disturb the signal</small></span><i></i><em>100</em></li>
+              <li class="i-pm" style="--v:0;--k:6"><span><b>Search software (Python)</b><small>we write it ourselves</small></span><i></i><em>0</em></li>
+            </ul>
           </div>
         </article>
 
-        <article class="step a" style="--d:5">
-          <div class="node"><span>2</span><b>Winter 1</b></div>
-          <h3>Pilot station</h3>
-          <p>One real station in one ski area for a full season with the ski patrol. We measure real rescue times.</p>
-          <div class="cost"><span data-count="70000">70 000</span><small>CHF · one-off</small></div>
-          <div class="costbar" role="img" aria-label="About 70 000 CHF: 44 000 hardware, 17 546 permit and software, 7 000 installation, training and insurance">
-            <i class="hw" style="--w:62.86%" data-tip="Hardware · 44 000 CHF|2 × DJI Matrice 400 (30 000), 2 × LVS module (5 000), 2 × marker (1 000), heated launch box (8 000)"></i>
-            <i class="pm" style="--w:25.07%" data-tip="Permit and software · 17 546 CHF|BAZL permit to fly beyond sight (10 000), DJI FlightHub 2 (7 546)"></i>
-            <i class="st" style="--w:10%" data-tip="Setup · 7 000 CHF|Installation, training of the ski patrol, liability insurance"></i>
+        <!-- Phase 2 -->
+        <article class="ph" style="--d:4">
+          <div class="ph-main">
+            <div class="node"><span>2</span><b>Winter 1</b></div>
+            <h3>Pilot station</h3>
+            <p class="goal">One station, one ski area, a full winter with the ski patrol.</p>
+            <div class="cost"><span data-count="70000">70 000</span><small>CHF<br>one-off</small></div>
+            <p class="proof"><b>Done when:</b> we have measured real rescue times on the slope.</p>
+          </div>
+          <div class="ph-detail">
+            <h4>What it consists of</h4>
+            <ul class="items">
+              <li class="i-hw" style="--v:1;--k:0"><span><b>2 × DJI Matrice 400</b><small>flies to −20 °C, 59 min, carries 6 kg; one is the spare</small></span><i></i><em>30 000</em></li>
+              <li class="i-pm" style="--v:.333;--k:1"><span><b>BAZL permit</b><small>to fly beyond line of sight</small></span><i></i><em>10 000</em></li>
+              <li class="i-hw" style="--v:.267;--k:2"><span><b>Heated launch box</b><small>at the top station, with power and internet</small></span><i></i><em>8 000</em></li>
+              <li class="i-pm" style="--v:.252;--k:3"><span><b>DJI FlightHub 2</b><small>one click on the map, the drone flies there</small></span><i></i><em>7 546</em></li>
+              <li class="i-st" style="--v:.233;--k:4"><span><b>Install, training, insurance</b><small>set-up, ski patrol training, liability</small></span><i></i><em>7 000</em></li>
+              <li class="i-hw" style="--v:.167;--k:5"><span><b>2 × our LVS module</b><small>beacon + Pi + boom on DJI’s official port</small></span><i></i><em>5 000</em></li>
+              <li class="i-hw" style="--v:.033;--k:6"><span><b>2 × marker</b><small>flash and siren, dropped on the spot</small></span><i></i><em>1 000</em></li>
+            </ul>
           </div>
         </article>
 
-        <article class="step a" style="--d:7">
-          <div class="node"><span>3</span><b>Winter 2 →</b></div>
-          <h3>Roll-out</h3>
-          <p>More and more ski areas. Each one needs 1 to 4 stations, which we rent out.</p>
-          <div class="cost"><span data-count="58000">58 000</span><small>CHF · per station</small></div>
-          <div class="costbar" role="img" aria-label="58 000 CHF per station: 44 000 hardware, 10 000 permit, 4 000 installation">
-            <i class="hw" style="--w:62.86%" data-tip="Hardware · 44 000 CHF|2 drones, 2 LVS modules, 2 markers, heated box with 4G"></i>
-            <i class="pm" style="--w:14.29%" data-tip="Permit · 10 000 CHF|BAZL permit (SORA) per station"></i>
-            <i class="st" style="--w:5.71%" data-tip="Installation · 4 000 CHF|Set-up at the top station"></i>
+        <!-- Phase 3 -->
+        <article class="ph" style="--d:5">
+          <div class="ph-main">
+            <div class="node"><span>3</span><b>Winter 2 →</b></div>
+            <h3>Roll-out</h3>
+            <p class="goal">More and more ski areas, each with 1 to 4 rented stations.</p>
+            <div class="cost"><span data-count="58000">58 000</span><small>CHF<br>per station</small></div>
+            <div class="stations" aria-hidden="true">
+              <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><span>…</span>
+            </div>
           </div>
-          <div class="stations" aria-hidden="true">
-            <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><span>…</span>
+          <div class="ph-detail">
+            <h4>One station consists of</h4>
+            <ul class="items">
+              <li class="i-hw" style="--v:1;--k:0"><span><b>2 × DJI Matrice 400</b><small>with batteries</small></span><i></i><em>30 000</em></li>
+              <li class="i-pm" style="--v:.333;--k:1"><span><b>BAZL permit (SORA)</b><small>one per station</small></span><i></i><em>10 000</em></li>
+              <li class="i-hw" style="--v:.267;--k:2"><span><b>Heated box with 4G</b><small>at the top station</small></span><i></i><em>8 000</em></li>
+              <li class="i-hw" style="--v:.167;--k:3"><span><b>2 × LVS module</b><small>receiver, Raspberry Pi, boom</small></span><i></i><em>5 000</em></li>
+              <li class="i-st" style="--v:.133;--k:4"><span><b>Installation</b><small>set-up on site</small></span><i></i><em>4 000</em></li>
+              <li class="i-hw" style="--v:.033;--k:5"><span><b>2 × marker</b><small>flash and siren</small></span><i></i><em>1 000</em></li>
+            </ul>
+            <p class="rent">Rented to the ski area for <b>45 000 CHF / year</b>, all included · one station covers ≈ 28.5 km²</p>
           </div>
         </article>
       </div>
 
-      <div class="legend a" style="--d:9">
-        <span><i class="hw"></i>Hardware</span>
-        <span><i class="pm"></i>Permit &amp; software</span>
-        <span><i class="st"></i>Setup &amp; testing</span>
-        <span class="muted">All three bars on the same scale (0–70 000 CHF)</span>
+      <div class="road-foot">
+        <div class="legend">
+          <span><i class="hw"></i>Hardware</span>
+          <span><i class="pm"></i>Permit &amp; software</span>
+          <span><i class="st"></i>Setup &amp; testing</span>
+        </div>
+        <div class="road-sum">
+          <b>≈ 73 000 CHF</b>
+          <span>Phase 1 + 2 take us from a prototype to a <strong>running station in a real ski area.</strong> After that, every station pays for itself.</span>
+        </div>
+        <p class="hint">Click to open phase 1 →</p>
       </div>
 
       <p class="src">Team cost estimate, Nov 2026. Matrice 400 price is an assumption (15 000 CHF incl. batteries, dealer quote pending); 1 € = 0.94 CHF.</p>
-      <aside class="notes">“Our plan has three steps. First, a prototype: about 3,000 francs and three months, to prove a drone can find an avalanche beacon. Second, one pilot station in a real ski area: about 70,000 francs for a full winter with the ski patrol. Third, we roll out to more and more ski areas, at 58,000 francs per station.”</aside>
+      <aside class="notes" data-step="0">“Our plan has three phases.”</aside>
+      <aside class="notes" data-step="1">“Phase one: a prototype. A kit drone, two avalanche beacons and our own software. About 3,000 francs, to prove a drone can find a beacon.”</aside>
+      <aside class="notes" data-step="2">“Phase two: a pilot station in one ski area. Two DJI drones, a heated launch box and the flight permit. About 70,000 francs for one full winter.”</aside>
+      <aside class="notes" data-step="3">“Phase three: roll-out. Every new station costs 58,000 francs, and we rent it out for 45,000 a year.”</aside>
+      <aside class="notes" data-step="4">“So about 73,000 francs take us to a running station.”</aside>
     </section>
 
-    <!-- ============ Phase 3 · 2 · Unit economics (≈18 s) ============ -->
-    <section class="slide s-money" data-title="Pays for itself" data-secs="18" data-phase="3" data-phase-name="Business">
-      <p class="eyebrow a" style="--d:0"><b>Phase 3 · Business</b> · one station, per year</p>
+    <!-- ============ Part 3 · 2 · Unit economics (≈12 s) ============ -->
+    <section class="slide s-money" data-title="Pays for itself" data-secs="13" data-phase="3" data-phase-name="Business">
+      <p class="eyebrow a" style="--d:0"><b>Business</b> · one station, per year</p>
       <h2 class="a" style="--d:1">Every station pays for itself in <em>under 2½ years.</em></h2>
 
       <div class="row money">
@@ -315,7 +358,7 @@
       </div>
 
       <p class="src">Team calculation. One station covers ≈ 28.5 km² (10 m/s, 6 min flight, terrain factor 0.7). Lift revenue: 801 Mio CHF from 1 774 installations in one winter (Beobachter). Payback = 58 000 ÷ (45 000 − 19 546 running cost per year).</p>
-      <aside class="notes">“Ski areas rent a station for 45,000 francs a year, all included. For a medium area that’s about one percent of its lift revenue. It costs us 34,000: a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
+      <aside class="notes">“For the ski area that’s about one percent of its lift revenue. For us it’s a 24 percent margin, and every station pays for itself in under two and a half years.”</aside>
     </section>
 
     <!-- ============ Backup · sources (not presented) ============ -->
@@ -342,7 +385,7 @@
     </section>
 
     <div class="chrome" aria-hidden="true">
-      <span class="phase" id="phase"><i></i><i></i><i></i><i></i>&nbsp;<span id="phaseName">Phase 1 · The problem</span></span>
+      <span class="phase" id="phase"><i></i><i></i><i></i><i></i>&nbsp;<span id="phaseName">Part 1 · The problem</span></span>
       <span class="count" id="count">1 / 6</span>
     </div>
     <div class="progress" id="progress"></div>
@@ -360,9 +403,9 @@
 <div class="notes-panel" id="notesPanel" aria-live="polite">
   <b id="notesHead">Slide 1 · say in ≈10 s</b>
   <div id="notesText"></div>
-  <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>(restarts at each new phase · R resets it)</small></div>
+  <div class="stopwatch">Stopwatch <span id="watch">0:00</span> / 0:45 <small>(restarts at each new part · R resets it)</small></div>
 </div>
 
-<script src="assets/deck.js"></script>
+<script src="assets/deck.js?v=4"></script>
 </body>
 </html>

@@ -61,7 +61,26 @@
   };
 
   /* ---------- navigation ---------- */
-  const go = i => {
+  /* ---------- build steps inside one slide (data-steps) ---------- */
+  const stepsOf = sl => +(sl.dataset.steps || 0);
+  const setStep = (sl, n) => {
+    sl.dataset.step = n;
+    const cards = [...sl.querySelectorAll('.ph')];
+    if (cards.length) {
+      cards.forEach((c, k) => c.classList.toggle('is-focus', n === k + 1));
+      sl.classList.toggle('has-focus', n >= 1 && n <= cards.length);
+      sl.classList.toggle('is-sum', n === cards.length + 1);
+      const hint = sl.querySelector('.hint');
+      if (hint) hint.textContent = n < cards.length ? 'Click to open phase ' + (n + 1) + ' →' : n === cards.length ? 'Click for the total →' : '';
+    }
+    const notes = [...sl.querySelectorAll('.notes')];
+    const note = notes.find(x => +x.dataset.step === n) || notes[0];
+    notesText.textContent = note ? note.textContent : '';
+    if (stepsOf(sl)) notesHead.textContent = 'Slide ' + (cur + 1) + ' · ' + sl.dataset.title + ' · step ' + n + ' of ' + stepsOf(sl);
+    hideTip();
+  };
+
+  const go = (i, back = false) => {
     i = Math.max(0, Math.min(slides.length - 1, i));
     if (i === cur) return;
     slides.forEach((s, k) => {
@@ -78,17 +97,24 @@
     sl.querySelectorAll('[data-count]').forEach(el => countUp(el, delayOf(el)));
     const secs = +sl.dataset.secs;
     notesHead.textContent = 'Slide ' + (i + 1) + ' · ' + sl.dataset.title + (secs ? ' · say in ≈' + secs + ' s' : '');
-    notesText.textContent = (sl.querySelector('.notes') || {}).textContent || '';
+    setStep(sl, back ? stepsOf(sl) : 0);
     snow.toggle(sl.classList.contains('s-title'));
     const ph = sl.dataset.phase || '0';
     phaseDots.forEach((d, k) => d.classList.toggle('on', String(k + 1) === ph));
-    phaseName.textContent = ph === '0' ? sl.dataset.phaseName : 'Phase ' + ph + ' · ' + sl.dataset.phaseName;
+    phaseName.textContent = ph === '0' ? sl.dataset.phaseName : 'Part ' + ph + ' · ' + sl.dataset.phaseName;
     if (curPhase !== null && ph !== curPhase && w0 !== null) w0 = performance.now();
     curPhase = ph;
     hideTip();
   };
-  const next = () => { startWatch(); go(cur + 1); };
-  const prev = () => go(cur - 1);
+  const next = () => {
+    startWatch();
+    const sl = slides[cur], n = +(sl.dataset.step || 0);
+    if (n < stepsOf(sl)) setStep(sl, n + 1); else go(cur + 1);
+  };
+  const prev = () => {
+    const sl = slides[cur], n = +(sl.dataset.step || 0);
+    if (n > 0) setStep(sl, n - 1); else go(cur - 1, true);
+  };
 
   document.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -103,6 +129,10 @@
     else if (/^[1-9]$/.test(k)) go(+k - 1);
   });
   document.getElementById('nextBtn').addEventListener('click', next);
+  stage.addEventListener('click', e => {
+    if (e.target.closest('a, button, [data-tip]')) return;
+    next();
+  });
   document.getElementById('prevBtn').addEventListener('click', prev);
 
   // swipe
