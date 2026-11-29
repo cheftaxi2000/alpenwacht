@@ -472,6 +472,17 @@ body.show-notes .notes-panel { display: block; }
 .rval { margin-top: 4px; font-size: 17px; color: var(--ink-2); }
 .rnote { margin: 34px 0 0; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-3); }
 
+/* funding slide in the revenue layout */
+.s-fund h2 { font-size: 72px; }
+.fsteps { margin-top: 36px; }
+.fsteps .rbar { height: 150px; }
+.fsteps .rbar i { height: max(4px, calc(var(--h) * 150px)); }
+.fsteps .farrow { margin-top: 215px; }
+.fsteps .rv { font-size: 58px; }
+.rsrc { list-style: none; margin: 14px 0 0; padding: 12px 0 0; border-top: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+.rsrc li { font-size: 14px; line-height: 1.3; color: var(--ink-2); }
+.rsrc b { display: block; font-size: 17px; font-weight: 700; color: var(--ink); }
+
 /* ======================= part 4 · closing ======================= */
 .s-close { justify-content: center; padding-bottom: 150px; }
 .close-1, .close-2 { margin: 0; font-size: 112px; white-space: nowrap; line-height: 1; font-weight: 800; letter-spacing: -0.06em; }
